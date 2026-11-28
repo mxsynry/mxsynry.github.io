@@ -1,7 +1,10 @@
 <script lang="ts">
   import { SOURCE_META, type ExecutorRecord } from "../lib/catalog/model";
   import { PLATFORM_LABELS, trimNumber } from "../lib/format";
-  let { record }: { record: ExecutorRecord } = $props();
+  let {
+    record,
+    onshowterms,
+  }: { record: ExecutorRecord; onshowterms: () => void } = $props();
   let reports = $derived(
     record.observations.filter(
       (o) =>
@@ -93,11 +96,7 @@
     href="#terms"
     onclick={(event) => {
       event.preventDefault();
-      const activeDialog = event.currentTarget.closest("dialog");
-      activeDialog?.close();
-      const guide = document.getElementById("terms");
-      guide?.focus({ preventScroll: true });
-      guide?.scrollIntoView({ block: "start" });
+      onshowterms();
     }}
   >
     Test definitions
@@ -111,7 +110,7 @@
   }
   h4 {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
   .benchmark-results {
@@ -123,7 +122,7 @@
   .benchmark-results dd {
     white-space: normal;
     overflow-wrap: anywhere;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
   }
   small {
     display: block;

@@ -3,7 +3,10 @@
   import { fetchWithFallback } from "../lib/http";
   import { asObject } from "../lib/catalog/sources/common";
   import { formatTime } from "../lib/format";
-  let { onmobile }: { onmobile: () => void } = $props();
+  let {
+    onmobile,
+    expanded = $bindable(false),
+  }: { onmobile: () => void; expanded?: boolean } = $props();
   const platforms = [
     { key: "Windows", label: "Windows", binary: "WindowsPlayer" },
     { key: "Mac", label: "macOS", binary: "MacPlayer" },
@@ -18,7 +21,6 @@
   let copied = $state("");
   let binary = $state("WindowsPlayer");
   let customVersion = $state("");
-  let expanded = $state(false);
   function version(data: Record<string, unknown>, key: string): string {
     const value = data[key] ?? data[key.toLowerCase()];
     const nested = asObject(value);
@@ -70,12 +72,11 @@
     loading = false;
   }
   onMount(() => {
-    expanded = window.matchMedia("(min-width: 761px)").matches;
     void refresh();
   });
 </script>
 
-<details class="versions-panel" bind:open={expanded}>
+<details class="versions-panel" id="versions" bind:open={expanded}>
   <summary>Roblox versions &amp; RDD</summary>
   <div class="versions-toolbar">
     <span>WEAO · Last check {formatTime(pulledAt)}</span><button
@@ -86,7 +87,9 @@
       {loading ? "Checking…" : "Refresh versions"}
     </button>
   </div>
-  {#each errors as error}<p role="status">{error}</p>{/each}
+  {#if errors.length}<p class="version-error" role="status">
+      {errors.join(" ")}
+    </p>{/if}
   <div class="version-grid">
     {#each platforms as platform}
       {@const latest = version(current, platform.key)}{@const previous =

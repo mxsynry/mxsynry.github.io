@@ -22,9 +22,11 @@
     apiBase: string;
     record: ExecutorRecord;
     ondismiss: () => void;
+    onshowterms: () => void;
   }
-  let { apiBase, record, ondismiss }: Props = $props();
+  let { apiBase, record, ondismiss, onshowterms }: Props = $props();
   let dialog: HTMLDialogElement;
+  let closeButton: HTMLButtonElement;
   let notes = $derived([
     ...new Set(
       record.observations
@@ -33,7 +35,10 @@
     ),
   ]);
 
-  onMount(() => dialog.showModal());
+  onMount(() => {
+    dialog.showModal();
+    closeButton.focus();
+  });
 
   function fieldLabel(field: EvidenceConflict["field"]): string {
     return {
@@ -54,6 +59,7 @@
 <dialog
   bind:this={dialog}
   class="evidence-dialog"
+  aria-labelledby="record-title"
   onclose={ondismiss}
   oncancel={(event) => {
     event.preventDefault();
@@ -62,6 +68,8 @@
 >
   <button
     class="drawer-scrim"
+    tabindex="-1"
+    aria-hidden="true"
     type="button"
     aria-label="Close evidence panel"
     onclick={() => dialog.close()}
@@ -75,7 +83,7 @@
             ? ""
             : "s"}
         </p>
-        <h2>{record.name}</h2>
+        <h2 id="record-title">{record.name}</h2>
         {#if record.aliases.length > 1}<p class="aliases">
             Also reported as {record.aliases
               .filter((name) => name !== record.name)
@@ -84,6 +92,7 @@
       </div>
       <button
         class="drawer-close"
+        bind:this={closeButton}
         type="button"
         onclick={() => dialog.close()}
         aria-label="Close evidence panel"
@@ -150,7 +159,13 @@
       </section>
     {/if}
 
-    <Benchmarks {record} />
+    <Benchmarks
+      {record}
+      onshowterms={() => {
+        dialog.close();
+        onshowterms();
+      }}
+    />
     {#key record.id + record.sources.join(",")}<Reviews
         {apiBase}
         {record}

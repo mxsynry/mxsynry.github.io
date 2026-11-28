@@ -32,8 +32,8 @@
       "discordServers": {
         "https://discord.gg/potassium": {
           "name": "Potassium",
-          "members": 227166,
-          "online": 56196,
+          "members": 227428,
+          "online": 56920,
           "icon": "https://cdn.discordapp.com/icons/1289988589052104846/4a627af5838135c17acea75f2d4c3c8f.png?size=128",
           "tag": "PSM",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1289988589052104846/a3290d71cdc373a5f63598746c8f1476.png?size=32"
@@ -161,10 +161,11 @@
       "myriad": {
         "audit": {
           "kind": "v",
-          "id": "ca732ad584",
-          "url": "https://myriad.tools/view/v/ca732ad584",
+          "id": "7891bbcb3e",
+          "url": "https://myriad.tools/view/v/7891bbcb3e",
           "executorVersion": "v2.7.0",
-          "generated": "2026-11-21T20:37:53.000Z",
+          "platform": "windows",
+          "generated": "2026-11-28T12:28:08.000Z",
           "checked": 158,
           "secured": 157,
           "vulnerable": 0,
@@ -181,6 +182,69 @@
             }
           ]
         }
+      },
+      "standards": {
+        "kind": "s",
+        "id": "edbc40b7ee",
+        "url": "https://myriad.tools/view/s/edbc40b7ee",
+        "executorVersion": "v2.7.0",
+        "platform": "windows",
+        "generated": "2026-11-28T12:26:40.000Z",
+        "tested": 141,
+        "passed": 133,
+        "failed": 8,
+        "excluded": 0,
+        "rate": 94,
+        "failures": [
+          {
+            "category": "debug",
+            "name": "debug.getproto",
+            "status": 500,
+            "message": "Inactive proto was not a function"
+          },
+          {
+            "category": "debug",
+            "name": "debug.getupvalues",
+            "status": 500,
+            "message": "Should error with C closures"
+          },
+          {
+            "category": "Signals",
+            "name": "firesignal",
+            "status": 500,
+            "message": "Signal handler did not run a :Once in an actor"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfilesdialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfolderdialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "savefiledialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfiledialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "Environment",
+            "name": "getrenv",
+            "status": 500,
+            "message": "print not found or unexpected value"
+          }
+        ]
       },
       "slug": "potassium",
       "title": "Potassium",
@@ -232,8 +296,8 @@
           "discordServers": {
             "https://discord.gg/potassium": {
               "name": "Potassium",
-              "members": 227166,
-              "online": 56196,
+              "members": 227428,
+              "online": 56920,
               "icon": "https://cdn.discordapp.com/icons/1289988589052104846/4a627af5838135c17acea75f2d4c3c8f.png?size=128",
               "tag": "PSM",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1289988589052104846/a3290d71cdc373a5f63598746c8f1476.png?size=32"
@@ -361,10 +425,11 @@
           "myriad": {
             "audit": {
               "kind": "v",
-              "id": "ca732ad584",
-              "url": "https://myriad.tools/view/v/ca732ad584",
+              "id": "7891bbcb3e",
+              "url": "https://myriad.tools/view/v/7891bbcb3e",
               "executorVersion": "v2.7.0",
-              "generated": "2026-11-21T20:37:53.000Z",
+              "platform": "windows",
+              "generated": "2026-11-28T12:28:08.000Z",
               "checked": 158,
               "secured": 157,
               "vulnerable": 0,
@@ -381,6 +446,69 @@
                 }
               ]
             }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "edbc40b7ee",
+            "url": "https://myriad.tools/view/s/edbc40b7ee",
+            "executorVersion": "v2.7.0",
+            "platform": "windows",
+            "generated": "2026-11-28T12:26:40.000Z",
+            "tested": 141,
+            "passed": 133,
+            "failed": 8,
+            "excluded": 0,
+            "rate": 94,
+            "failures": [
+              {
+                "category": "debug",
+                "name": "debug.getproto",
+                "status": 500,
+                "message": "Inactive proto was not a function"
+              },
+              {
+                "category": "debug",
+                "name": "debug.getupvalues",
+                "status": 500,
+                "message": "Should error with C closures"
+              },
+              {
+                "category": "Signals",
+                "name": "firesignal",
+                "status": 500,
+                "message": "Signal handler did not run a :Once in an actor"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfilesdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfolderdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "savefiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "Environment",
+                "name": "getrenv",
+                "status": 500,
+                "message": "print not found or unexpected value"
+              }
+            ]
           }
         }
       ],
@@ -407,7 +535,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 20984,
+      "popularity": 21072,
       "updateHistory": [
         {
           "platform": "windows",
@@ -504,14 +632,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-19T00:10:22.348Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 112207,
-          "uptimePercent": 87.2,
+          "uptimePercent": 88.2,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 81.5,
+      "averageUptimePercent": 81.7,
       "averageUpdateTimeSeconds": 122471
     },
     {
@@ -545,8 +673,8 @@
       "discordServers": {
         "https://discord.gg/voltbz": {
           "name": "Volt",
-          "members": 95522,
-          "online": 20680,
+          "members": 95547,
+          "online": 20929,
           "icon": "https://cdn.discordapp.com/icons/1448237723352825984/09737bbbefa3e4f8f5576f5f8bd559ad.png?size=128",
           "tag": "VOLT",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1448237723352825984/a1a8d7066521a13ede4b94de530e98b5.png?size=32"
@@ -556,25 +684,25 @@
       "status": "updated",
       "version": "version-2c6fd5e09aaf4cfa",
       "pricing": {
-        "label": "From $4.91 for 7 days",
+        "label": "From $5.01 for 7 days",
         "purchaseUrl": "https://key-empire.com/product/volt?source=voxlis.net",
         "free": false,
         "available": true,
         "access": "paid",
-        "sponsorLabel": "From $4.91",
+        "sponsorLabel": "From $5.01",
         "msrpLabel": "$5.99",
         "tiers": [
           {
             "durationDays": 7,
             "isLifetime": false,
-            "price": 4.9118,
+            "price": 5.0148,
             "currency": "USD",
             "msrp": 5.99
           },
           {
             "durationDays": 30,
             "isLifetime": false,
-            "price": 16.3918,
+            "price": 16.7748,
             "currency": "USD",
             "msrp": 19.99
           },
@@ -691,6 +819,7 @@
           "id": "494a365163",
           "url": "https://myriad.tools/view/v/494a365163",
           "executorVersion": "1.3.19.8",
+          "platform": null,
           "generated": "2026-10-27T13:36:07.000Z",
           "checked": 158,
           "secured": 157,
@@ -708,6 +837,123 @@
             }
           ]
         }
+      },
+      "standards": {
+        "kind": "s",
+        "id": "ec14e420b4",
+        "url": "https://myriad.tools/view/s/ec14e420b4",
+        "executorVersion": "1.4.0.3",
+        "platform": "windows",
+        "generated": "2026-11-24T19:55:29.000Z",
+        "tested": 141,
+        "passed": 124,
+        "failed": 17,
+        "excluded": 0,
+        "rate": 88,
+        "failures": [
+          {
+            "category": "debug",
+            "name": "debug.getproto",
+            "status": 500,
+            "message": "Inactive proto was not a function"
+          },
+          {
+            "category": "debug",
+            "name": "debug.getupvalues",
+            "status": 500,
+            "message": "Should error with C closures"
+          },
+          {
+            "category": "Actors",
+            "name": "get_comm_channel",
+            "status": 500,
+            "message": "EventObject has no .Fire Function"
+          },
+          {
+            "category": "Actors",
+            "name": "create_comm_channel",
+            "status": 500,
+            "message": "EventObject has no .Fire Function"
+          },
+          {
+            "category": "Drawing",
+            "name": "getrenderproperty",
+            "status": 500,
+            "message": "Property not found or mismatch"
+          },
+          {
+            "category": "Signals",
+            "name": "firesignal",
+            "status": 500,
+            "message": "Signal handler did not run a :Once in an actor"
+          },
+          {
+            "category": "Closures",
+            "name": "hookfunction",
+            "status": 401,
+            "message": "Dependency 'newcclosure' didn't pass"
+          },
+          {
+            "category": "Closures",
+            "name": "newcclosure",
+            "status": 500,
+            "message": "C closure stack overflow"
+          },
+          {
+            "category": "Closures",
+            "name": "isfunctionhooked",
+            "status": 401,
+            "message": "Dependency 'hookfunction' not found, or doesn't work properly."
+          },
+          {
+            "category": "Instances",
+            "name": "firetouchinterest",
+            "status": 500,
+            "message": "Touched event wasn't fired"
+          },
+          {
+            "category": "Instances",
+            "name": "saveinstance",
+            "status": 0,
+            "message": ":10423: invalid argument #2 to 'saveinstance' (SaveInstanceOptions expected, got table)"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfilesdialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfolderdialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "savefiledialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "FileDialog",
+            "name": "openfiledialog",
+            "status": 400,
+            "message": "Global not found"
+          },
+          {
+            "category": "Reflection",
+            "name": "gethiddenproperty",
+            "status": 500,
+            "message": "Part.shape resolved on a TrussPart"
+          },
+          {
+            "category": "Reflection",
+            "name": "sethiddenproperty",
+            "status": 500,
+            "message": "Part.shape was set on a TrussPart"
+          }
+        ]
       },
       "slug": "volt",
       "title": "Volt",
@@ -795,8 +1041,8 @@
           "discordServers": {
             "https://discord.gg/voltbz": {
               "name": "Volt",
-              "members": 95522,
-              "online": 20680,
+              "members": 95547,
+              "online": 20929,
               "icon": "https://cdn.discordapp.com/icons/1448237723352825984/09737bbbefa3e4f8f5576f5f8bd559ad.png?size=128",
               "tag": "VOLT",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1448237723352825984/a1a8d7066521a13ede4b94de530e98b5.png?size=32"
@@ -806,25 +1052,25 @@
           "status": "updated",
           "version": "version-2c6fd5e09aaf4cfa",
           "pricing": {
-            "label": "From $4.91 for 7 days",
+            "label": "From $5.01 for 7 days",
             "purchaseUrl": "https://key-empire.com/product/volt?source=voxlis.net",
             "free": false,
             "available": true,
             "access": "paid",
-            "sponsorLabel": "From $4.91",
+            "sponsorLabel": "From $5.01",
             "msrpLabel": "$5.99",
             "tiers": [
               {
                 "durationDays": 7,
                 "isLifetime": false,
-                "price": 4.9118,
+                "price": 5.0148,
                 "currency": "USD",
                 "msrp": 5.99
               },
               {
                 "durationDays": 30,
                 "isLifetime": false,
-                "price": 16.3918,
+                "price": 16.7748,
                 "currency": "USD",
                 "msrp": 19.99
               },
@@ -941,6 +1187,7 @@
               "id": "494a365163",
               "url": "https://myriad.tools/view/v/494a365163",
               "executorVersion": "1.3.19.8",
+              "platform": null,
               "generated": "2026-10-27T13:36:07.000Z",
               "checked": 158,
               "secured": 157,
@@ -958,6 +1205,123 @@
                 }
               ]
             }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "ec14e420b4",
+            "url": "https://myriad.tools/view/s/ec14e420b4",
+            "executorVersion": "1.4.0.3",
+            "platform": "windows",
+            "generated": "2026-11-24T19:55:29.000Z",
+            "tested": 141,
+            "passed": 124,
+            "failed": 17,
+            "excluded": 0,
+            "rate": 88,
+            "failures": [
+              {
+                "category": "debug",
+                "name": "debug.getproto",
+                "status": 500,
+                "message": "Inactive proto was not a function"
+              },
+              {
+                "category": "debug",
+                "name": "debug.getupvalues",
+                "status": 500,
+                "message": "Should error with C closures"
+              },
+              {
+                "category": "Actors",
+                "name": "get_comm_channel",
+                "status": 500,
+                "message": "EventObject has no .Fire Function"
+              },
+              {
+                "category": "Actors",
+                "name": "create_comm_channel",
+                "status": 500,
+                "message": "EventObject has no .Fire Function"
+              },
+              {
+                "category": "Drawing",
+                "name": "getrenderproperty",
+                "status": 500,
+                "message": "Property not found or mismatch"
+              },
+              {
+                "category": "Signals",
+                "name": "firesignal",
+                "status": 500,
+                "message": "Signal handler did not run a :Once in an actor"
+              },
+              {
+                "category": "Closures",
+                "name": "hookfunction",
+                "status": 401,
+                "message": "Dependency 'newcclosure' didn't pass"
+              },
+              {
+                "category": "Closures",
+                "name": "newcclosure",
+                "status": 500,
+                "message": "C closure stack overflow"
+              },
+              {
+                "category": "Closures",
+                "name": "isfunctionhooked",
+                "status": 401,
+                "message": "Dependency 'hookfunction' not found, or doesn't work properly."
+              },
+              {
+                "category": "Instances",
+                "name": "firetouchinterest",
+                "status": 500,
+                "message": "Touched event wasn't fired"
+              },
+              {
+                "category": "Instances",
+                "name": "saveinstance",
+                "status": 0,
+                "message": ":10423: invalid argument #2 to 'saveinstance' (SaveInstanceOptions expected, got table)"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfilesdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfolderdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "savefiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "Reflection",
+                "name": "gethiddenproperty",
+                "status": 500,
+                "message": "Part.shape resolved on a TrussPart"
+              },
+              {
+                "category": "Reflection",
+                "name": "sethiddenproperty",
+                "status": 500,
+                "message": "Part.shape was set on a TrussPart"
+              }
+            ]
           }
         }
       ],
@@ -984,7 +1348,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 14024,
+      "popularity": 14100,
       "updateHistory": [
         {
           "platform": "windows",
@@ -1099,14 +1463,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-18T21:49:47.285Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 103772,
-          "uptimePercent": 88.2,
+          "uptimePercent": 89.1,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 88.9,
+      "averageUptimePercent": 89.1,
       "averageUpdateTimeSeconds": 73849
     },
     {
@@ -1123,8 +1487,8 @@
       "discordServers": {
         "https://discord.gg/matchalattewin": {
           "name": "Matcha",
-          "members": 95085,
-          "online": 23488,
+          "members": 95194,
+          "online": 22310,
           "icon": "https://cdn.discordapp.com/icons/1420041567481364703/e71f7d263f5b93d194be9508228c16b3.png?size=128",
           "tag": "MCHA",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1420041567481364703/7cfd66b8baeffd86f8dda432de29c3e8.png?size=32"
@@ -1187,8 +1551,8 @@
           "discordServers": {
             "https://discord.gg/matchalattewin": {
               "name": "Matcha",
-              "members": 95085,
-              "online": 23488,
+              "members": 95194,
+              "online": 22310,
               "icon": "https://cdn.discordapp.com/icons/1420041567481364703/e71f7d263f5b93d194be9508228c16b3.png?size=128",
               "tag": "MCHA",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1420041567481364703/7cfd66b8baeffd86f8dda432de29c3e8.png?size=32"
@@ -1239,7 +1603,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 10637,
+      "popularity": 10674,
       "updateHistory": [
         {
           "platform": "windows",
@@ -1345,7 +1709,7 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T17:09:59.333Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 584,
           "uptimePercent": 99.9,
           "live": true
@@ -1449,6 +1813,7 @@
           "id": "b9278ece4a",
           "url": "https://myriad.tools/view/v/b9278ece4a",
           "executorVersion": "3.0",
+          "platform": "windows",
           "generated": "2026-11-02T13:50:22.000Z",
           "checked": 158,
           "secured": 158,
@@ -1572,6 +1937,7 @@
               "id": "b9278ece4a",
               "url": "https://myriad.tools/view/v/b9278ece4a",
               "executorVersion": "3.0",
+              "platform": "windows",
               "generated": "2026-11-02T13:50:22.000Z",
               "checked": 158,
               "secured": 158,
@@ -1602,7 +1968,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 27724,
+      "popularity": 27769,
       "updateHistory": [
         {
           "platform": "windows",
@@ -1699,9 +2065,9 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T21:36:39.248Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 16584,
-          "uptimePercent": 98.1,
+          "uptimePercent": 98.3,
           "live": true
         }
       ],
@@ -1725,8 +2091,8 @@
       "discordServers": {
         "https://discord.gg/xe-no": {
           "name": "Xeno",
-          "members": 597975,
-          "online": 167657,
+          "members": 598078,
+          "online": 178557,
           "icon": "https://cdn.discordapp.com/icons/1289659915790450849/ca7a6e40b0ec5e31281e16132d729838.png?size=128",
           "tag": "Xeno",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1289659915790450849/30619e491c69b4c1cfcc880b249bcc8f.png?size=32"
@@ -1797,6 +2163,7 @@
           "id": "d00fefde69",
           "url": "https://myriad.tools/view/v/d00fefde69",
           "executorVersion": "v1.3.65",
+          "platform": "windows",
           "generated": "2026-11-02T13:39:54.000Z",
           "checked": 158,
           "secured": 150,
@@ -1891,8 +2258,8 @@
           "discordServers": {
             "https://discord.gg/xe-no": {
               "name": "Xeno",
-              "members": 597975,
-              "online": 167657,
+              "members": 598078,
+              "online": 178557,
               "icon": "https://cdn.discordapp.com/icons/1289659915790450849/ca7a6e40b0ec5e31281e16132d729838.png?size=128",
               "tag": "Xeno",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1289659915790450849/30619e491c69b4c1cfcc880b249bcc8f.png?size=32"
@@ -1963,6 +2330,7 @@
               "id": "d00fefde69",
               "url": "https://myriad.tools/view/v/d00fefde69",
               "executorVersion": "v1.3.65",
+              "platform": "windows",
               "generated": "2026-11-02T13:39:54.000Z",
               "checked": 158,
               "secured": 150,
@@ -2042,7 +2410,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 20055,
+      "popularity": 20089,
       "updateHistory": [
         {
           "platform": "windows",
@@ -2139,14 +2507,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T23:06:41.703Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 21986,
-          "uptimePercent": 97.5,
+          "uptimePercent": 97.7,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 98,
+      "averageUptimePercent": 98.1,
       "averageUpdateTimeSeconds": 11822
     },
     {
@@ -2165,8 +2533,8 @@
       "discordServers": {
         "https://discord.gg/dWjdx7EBd": {
           "name": "Athena",
-          "members": 11458,
-          "online": 2513,
+          "members": 11721,
+          "online": 2825,
           "icon": "https://cdn.discordapp.com/icons/1452204708952543295/99324d036198f0bc73fd93b7189cf601.png?size=128",
           "tag": "athn",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1452204708952543295/ad842b5ea717cde056d0093cb9e90d1d.png?size=32"
@@ -2305,6 +2673,45 @@
           "debug.getconstants"
         ]
       },
+      "standards": {
+        "kind": "s",
+        "id": "384d7bf079",
+        "url": "https://myriad.tools/view/s/384d7bf079",
+        "executorVersion": "1.0.4",
+        "platform": "windows",
+        "generated": "2026-11-19T02:31:50.000Z",
+        "tested": 140,
+        "passed": 136,
+        "failed": 4,
+        "excluded": 0,
+        "rate": 97,
+        "failures": [
+          {
+            "category": "Closures",
+            "name": "checkcaller",
+            "status": 500,
+            "message": "Did not return false in a hook"
+          },
+          {
+            "category": "Instances",
+            "name": "cloneref",
+            "status": 500,
+            "message": "The new xref does not contain the same metadata as the original"
+          },
+          {
+            "category": "Instances",
+            "name": "getnilinstances",
+            "status": 0,
+            "message": "Script:9918: attempt to call a table value"
+          },
+          {
+            "category": "Environment",
+            "name": "getrenv",
+            "status": 500,
+            "message": "print not found or unexpected value"
+          }
+        ]
+      },
       "slug": "athena",
       "title": "Athena",
       "description": "Athena is a Roblox script executor for Windows. Requires payment to use.",
@@ -2339,8 +2746,8 @@
           "discordServers": {
             "https://discord.gg/dWjdx7EBd": {
               "name": "Athena",
-              "members": 11458,
-              "online": 2513,
+              "members": 11721,
+              "online": 2825,
               "icon": "https://cdn.discordapp.com/icons/1452204708952543295/99324d036198f0bc73fd93b7189cf601.png?size=128",
               "tag": "athn",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1452204708952543295/ad842b5ea717cde056d0093cb9e90d1d.png?size=32"
@@ -2478,6 +2885,45 @@
               "base64_decode",
               "debug.getconstants"
             ]
+          },
+          "standards": {
+            "kind": "s",
+            "id": "384d7bf079",
+            "url": "https://myriad.tools/view/s/384d7bf079",
+            "executorVersion": "1.0.4",
+            "platform": "windows",
+            "generated": "2026-11-19T02:31:50.000Z",
+            "tested": 140,
+            "passed": 136,
+            "failed": 4,
+            "excluded": 0,
+            "rate": 97,
+            "failures": [
+              {
+                "category": "Closures",
+                "name": "checkcaller",
+                "status": 500,
+                "message": "Did not return false in a hook"
+              },
+              {
+                "category": "Instances",
+                "name": "cloneref",
+                "status": 500,
+                "message": "The new xref does not contain the same metadata as the original"
+              },
+              {
+                "category": "Instances",
+                "name": "getnilinstances",
+                "status": 0,
+                "message": "Script:9918: attempt to call a table value"
+              },
+              {
+                "category": "Environment",
+                "name": "getrenv",
+                "status": 500,
+                "message": "print not found or unexpected value"
+              }
+            ]
           }
         }
       ],
@@ -2498,7 +2944,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 741,
+      "popularity": 750,
       "updateHistory": [
         {
           "platform": "windows",
@@ -2523,9 +2969,9 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T18:26:58.472Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 5203,
-          "uptimePercent": 99.4,
+          "uptimePercent": 99.5,
           "live": true
         }
       ],
@@ -2549,8 +2995,8 @@
       "discordServers": {
         "https://discord.gg/deltax": {
           "name": "Delta Dynamics",
-          "members": 4355206,
-          "online": 162084,
+          "members": 4358320,
+          "online": 176733,
           "icon": "https://cdn.discordapp.com/icons/1221935816515911850/42dc0822bc4f734f9d8884d7923122c0.png?size=128",
           "tag": "DLTΔ",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1221935816515911850/736e7d8bb18ed68b6e0223765e79015e.png?size=32"
@@ -2699,8 +3145,8 @@
           "discordServers": {
             "https://discord.gg/deltax": {
               "name": "Delta Dynamics",
-              "members": 4355206,
-              "online": 162084,
+              "members": 4358320,
+              "online": 176733,
               "icon": "https://cdn.discordapp.com/icons/1221935816515911850/42dc0822bc4f734f9d8884d7923122c0.png?size=128",
               "tag": "DLTΔ",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1221935816515911850/736e7d8bb18ed68b6e0223765e79015e.png?size=32"
@@ -2832,8 +3278,8 @@
           "discordServers": {
             "https://discord.gg/deltax": {
               "name": "Delta Dynamics",
-              "members": 4355206,
-              "online": 162084,
+              "members": 4358320,
+              "online": 176733,
               "icon": "https://cdn.discordapp.com/icons/1221935816515911850/42dc0822bc4f734f9d8884d7923122c0.png?size=128",
               "tag": "DLTΔ",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1221935816515911850/736e7d8bb18ed68b6e0223765e79015e.png?size=32"
@@ -2956,6 +3402,93 @@
               "base64_decode",
               "debug.getconstants"
             ]
+          },
+          "myriad": {
+            "audit": {
+              "kind": "v",
+              "id": "06df5703da",
+              "url": "https://myriad.tools/view/v/06df5703da",
+              "executorVersion": "1.0.745.1142",
+              "platform": "android",
+              "generated": "2026-11-14T09:45:42.000Z",
+              "checked": 158,
+              "secured": 158,
+              "vulnerable": 0,
+              "ambiguous": 0,
+              "excluded": 0,
+              "rating": 100,
+              "vulnerabilities": [],
+              "unclear": []
+            }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "b13d5ec192",
+            "url": "https://myriad.tools/view/s/b13d5ec192",
+            "executorVersion": "1.1.743.1136",
+            "platform": "android",
+            "generated": "2026-10-31T22:43:31.000Z",
+            "tested": 140,
+            "passed": 131,
+            "failed": 9,
+            "excluded": 0,
+            "rate": 94,
+            "failures": [
+              {
+                "category": "Scripts",
+                "name": "loadstring",
+                "status": 500,
+                "message": "The source is \"hjkVp-=MYRIAD\" instead of \"MYRIAD\""
+              },
+              {
+                "category": "Closures",
+                "name": "newcclosure",
+                "status": 500,
+                "message": "C closure have a different name"
+              },
+              {
+                "category": "Instances",
+                "name": "cloneref",
+                "status": 500,
+                "message": "The new xref does not contain the same metadata as the original"
+              },
+              {
+                "category": "Instances",
+                "name": "saveinstance",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfilesdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfolderdialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "savefiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "FileDialog",
+                "name": "openfiledialog",
+                "status": 400,
+                "message": "Global not found"
+              },
+              {
+                "category": "Filesystem",
+                "name": "getcustomasset",
+                "status": 0,
+                "message": "Timed out after 8s"
+              }
+            ]
           }
         }
       ],
@@ -2980,7 +3513,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 13555,
+      "popularity": 13606,
       "updateHistory": [
         {
           "platform": "android",
@@ -3010,8 +3543,8 @@
       "discordServers": {
         "https://discord.gg/AusZakWH78": {
           "name": "🟢 | Drift",
-          "members": 54995,
-          "online": 4407,
+          "members": 54987,
+          "online": 4521,
           "icon": "https://cdn.discordapp.com/icons/1258796097153929237/1fd7a451c640ab299347ef8699da2821.png?size=128",
           "tag": "xd",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1258796097153929237/1bd8cf19f1a40b697bd383ffee9396e6.png?size=32"
@@ -3095,8 +3628,8 @@
           "discordServers": {
             "https://discord.gg/AusZakWH78": {
               "name": "🟢 | Drift",
-              "members": 54995,
-              "online": 4407,
+              "members": 54987,
+              "online": 4521,
               "icon": "https://cdn.discordapp.com/icons/1258796097153929237/1fd7a451c640ab299347ef8699da2821.png?size=128",
               "tag": "xd",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1258796097153929237/1bd8cf19f1a40b697bd383ffee9396e6.png?size=32"
@@ -3167,7 +3700,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 288,
+      "popularity": 299,
       "updateHistory": [
         {
           "platform": "windows",
@@ -3192,14 +3725,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-18T15:33:17.276Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 81182,
-          "uptimePercent": 90.7,
+          "uptimePercent": 91.5,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 91.8,
+      "averageUptimePercent": 92.1,
       "averageUpdateTimeSeconds": 48655
     },
     {
@@ -3213,13 +3746,13 @@
         "https://isaeva.xyz/"
       ],
       "discordUrls": [
-        "https://discord.gg/NhAbrrMQUQ"
+        "https://discord.gg/sHBRSmUySU"
       ],
       "discordServers": {
-        "https://discord.gg/NhAbrrMQUQ": {
+        "https://discord.gg/sHBRSmUySU": {
           "name": "Isaeva",
           "members": 11188,
-          "online": 2177,
+          "online": 2272,
           "icon": "https://cdn.discordapp.com/icons/1330492468700905472/d85b2c3ff5a8a0cef1222b6b9b80328c.png?size=128",
           "tag": "ʪæva",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1330492468700905472/95b9695ee80f036df85c375b67bdcd2c.png?size=32"
@@ -3364,6 +3897,7 @@
           "id": "2e015e1e2b",
           "url": "https://myriad.tools/view/v/2e015e1e2b",
           "executorVersion": "2.6.4",
+          "platform": "windows",
           "generated": "2026-11-04T14:48:53.000Z",
           "checked": 158,
           "secured": 158,
@@ -3374,6 +3908,27 @@
           "vulnerabilities": [],
           "unclear": []
         }
+      },
+      "standards": {
+        "kind": "s",
+        "id": "dc35ae7f4c",
+        "url": "https://myriad.tools/view/s/dc35ae7f4c",
+        "executorVersion": "2.7.0",
+        "platform": "windows",
+        "generated": "2026-11-22T20:43:10.000Z",
+        "tested": 141,
+        "passed": 140,
+        "failed": 1,
+        "excluded": 0,
+        "rate": 99,
+        "failures": [
+          {
+            "category": "Environment",
+            "name": "filtergc",
+            "status": 500,
+            "message": "filtergc did not return a list containing the named function"
+          }
+        ]
       },
       "slug": "isaeva",
       "title": "Isaeva",
@@ -3404,13 +3959,13 @@
             "https://isaeva.xyz/"
           ],
           "discordUrls": [
-            "https://discord.gg/NhAbrrMQUQ"
+            "https://discord.gg/sHBRSmUySU"
           ],
           "discordServers": {
-            "https://discord.gg/NhAbrrMQUQ": {
+            "https://discord.gg/sHBRSmUySU": {
               "name": "Isaeva",
               "members": 11188,
-              "online": 2177,
+              "online": 2272,
               "icon": "https://cdn.discordapp.com/icons/1330492468700905472/d85b2c3ff5a8a0cef1222b6b9b80328c.png?size=128",
               "tag": "ʪæva",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1330492468700905472/95b9695ee80f036df85c375b67bdcd2c.png?size=32"
@@ -3555,6 +4110,7 @@
               "id": "2e015e1e2b",
               "url": "https://myriad.tools/view/v/2e015e1e2b",
               "executorVersion": "2.6.4",
+              "platform": "windows",
               "generated": "2026-11-04T14:48:53.000Z",
               "checked": 158,
               "secured": 158,
@@ -3565,6 +4121,27 @@
               "vulnerabilities": [],
               "unclear": []
             }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "dc35ae7f4c",
+            "url": "https://myriad.tools/view/s/dc35ae7f4c",
+            "executorVersion": "2.7.0",
+            "platform": "windows",
+            "generated": "2026-11-22T20:43:10.000Z",
+            "tested": 141,
+            "passed": 140,
+            "failed": 1,
+            "excluded": 0,
+            "rate": 99,
+            "failures": [
+              {
+                "category": "Environment",
+                "name": "filtergc",
+                "status": 500,
+                "message": "filtergc did not return a list containing the named function"
+              }
+            ]
           }
         }
       ],
@@ -3586,7 +4163,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 497,
+      "popularity": 503,
       "updateHistory": [
         {
           "platform": "windows",
@@ -3692,14 +4269,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-21T22:06:08.860Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 363953,
-          "uptimePercent": 58.5,
+          "uptimePercent": 61.7,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 88,
+      "averageUptimePercent": 88.6,
       "averageUpdateTimeSeconds": 96233
     },
     {
@@ -3718,8 +4295,8 @@
       "discordServers": {
         "https://discord.gg/linusware": {
           "name": "LinusWare",
-          "members": 2476,
-          "online": 770,
+          "members": 2505,
+          "online": 828,
           "icon": "https://cdn.discordapp.com/icons/1551168978695757905/032e54995afb5102970701eaffec7ea5.png?size=128",
           "tag": "LW",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1551168978695757905/1571fe211dde7fe46244d76e9ba5794c.png?size=32"
@@ -3776,8 +4353,8 @@
           "discordServers": {
             "https://discord.gg/linusware": {
               "name": "LinusWare",
-              "members": 2476,
-              "online": 770,
+              "members": 2505,
+              "online": 828,
               "icon": "https://cdn.discordapp.com/icons/1551168978695757905/032e54995afb5102970701eaffec7ea5.png?size=128",
               "tag": "LW",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1551168978695757905/1571fe211dde7fe46244d76e9ba5794c.png?size=32"
@@ -3818,7 +4395,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 878,
+      "popularity": 920,
       "updateHistory": [],
       "pendingReleases": [],
       "averageUptimePercent": null,
@@ -3840,8 +4417,8 @@
       "discordServers": {
         "https://discord.gg/2a2SUKuEAp": {
           "name": "Lucid",
-          "members": 2302,
-          "online": 877,
+          "members": 2308,
+          "online": 927,
           "icon": "https://cdn.discordapp.com/icons/1554306920930877440/3c4d8c8d3fb81cdfc9eecdaf46209565.png?size=128",
           "tag": "LUCD",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1554306920930877440/c2118df7b492f73677e51de772b466ed.png?size=32"
@@ -3851,25 +4428,25 @@
       "status": "updated",
       "version": "version-2c6fd5e09aaf4cfa",
       "pricing": {
-        "label": "From $5.21 for 7 days",
+        "label": "From $5.13 for 7 days",
         "purchaseUrl": "https://key-empire.com/product/lucid?source=voxlis.net",
         "free": false,
         "available": true,
         "access": "paid",
-        "sponsorLabel": "From $5.21",
+        "sponsorLabel": "From $5.13",
         "msrpLabel": "$5.99",
         "tiers": [
           {
             "durationDays": 7,
             "isLifetime": false,
-            "price": 5.2113,
+            "price": 5.1342,
             "currency": "USD",
             "msrp": 5.99
           },
           {
             "durationDays": 30,
             "isLifetime": false,
-            "price": 17.3913,
+            "price": 17.1742,
             "currency": "USD",
             "msrp": 19.99
           },
@@ -3977,6 +4554,20 @@
           "debug.getconstants"
         ]
       },
+      "standards": {
+        "kind": "s",
+        "id": "1a68df56f5",
+        "url": "https://myriad.tools/view/s/1a68df56f5",
+        "executorVersion": "1.0.3",
+        "platform": "windows",
+        "generated": "2026-11-17T02:30:44.000Z",
+        "tested": 140,
+        "passed": 140,
+        "failed": 0,
+        "excluded": 0,
+        "rate": 100,
+        "failures": []
+      },
       "slug": "lucid",
       "title": "Lucid",
       "description": "Lucid is a Roblox script executor for Windows. Features include script decompilation, RakNet support, and support for multiple Roblox instances. Requires payment to use.",
@@ -4066,8 +4657,8 @@
           "discordServers": {
             "https://discord.gg/2a2SUKuEAp": {
               "name": "Lucid",
-              "members": 2302,
-              "online": 877,
+              "members": 2308,
+              "online": 927,
               "icon": "https://cdn.discordapp.com/icons/1554306920930877440/3c4d8c8d3fb81cdfc9eecdaf46209565.png?size=128",
               "tag": "LUCD",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1554306920930877440/c2118df7b492f73677e51de772b466ed.png?size=32"
@@ -4077,25 +4668,25 @@
           "status": "updated",
           "version": "version-2c6fd5e09aaf4cfa",
           "pricing": {
-            "label": "From $5.21 for 7 days",
+            "label": "From $5.13 for 7 days",
             "purchaseUrl": "https://key-empire.com/product/lucid?source=voxlis.net",
             "free": false,
             "available": true,
             "access": "paid",
-            "sponsorLabel": "From $5.21",
+            "sponsorLabel": "From $5.13",
             "msrpLabel": "$5.99",
             "tiers": [
               {
                 "durationDays": 7,
                 "isLifetime": false,
-                "price": 5.2113,
+                "price": 5.1342,
                 "currency": "USD",
                 "msrp": 5.99
               },
               {
                 "durationDays": 30,
                 "isLifetime": false,
-                "price": 17.3913,
+                "price": 17.1742,
                 "currency": "USD",
                 "msrp": 19.99
               },
@@ -4202,6 +4793,20 @@
               "base64_decode",
               "debug.getconstants"
             ]
+          },
+          "standards": {
+            "kind": "s",
+            "id": "1a68df56f5",
+            "url": "https://myriad.tools/view/s/1a68df56f5",
+            "executorVersion": "1.0.3",
+            "platform": "windows",
+            "generated": "2026-11-17T02:30:44.000Z",
+            "tested": 140,
+            "passed": 140,
+            "failed": 0,
+            "excluded": 0,
+            "rate": 100,
+            "failures": []
           }
         }
       ],
@@ -4226,7 +4831,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 282,
+      "popularity": 292,
       "updateHistory": [
         {
           "platform": "windows",
@@ -4251,7 +4856,7 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T17:01:15.330Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 60,
           "uptimePercent": 100,
           "live": true
@@ -4277,8 +4882,8 @@
       "discordServers": {
         "https://discord.gg/getlumen": {
           "name": "Lumen",
-          "members": 8213,
-          "online": 1827,
+          "members": 8212,
+          "online": 1908,
           "icon": "https://cdn.discordapp.com/icons/1498114425847021600/a251ded8fafce6b3decc4075ac9c6c5d.png?size=128",
           "tag": "LUMN",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1498114425847021600/fa3033cd0045a5cd34578fa4b9c69d8b.png?size=32"
@@ -4342,8 +4947,8 @@
           "discordServers": {
             "https://discord.gg/getlumen": {
               "name": "Lumen",
-              "members": 8213,
-              "online": 1827,
+              "members": 8212,
+              "online": 1908,
               "icon": "https://cdn.discordapp.com/icons/1498114425847021600/a251ded8fafce6b3decc4075ac9c6c5d.png?size=128",
               "tag": "LUMN",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1498114425847021600/fa3033cd0045a5cd34578fa4b9c69d8b.png?size=32"
@@ -4391,7 +4996,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 2459,
+      "popularity": 2467,
       "updateHistory": [
         {
           "platform": "windows",
@@ -4506,9 +5111,9 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T22:57:25.312Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 21430,
-          "uptimePercent": 97.6,
+          "uptimePercent": 97.7,
           "live": true
         }
       ],
@@ -4532,8 +5137,8 @@
       "discordServers": {
         "https://discord.gg/YhtuX5vD4s": {
           "name": "Lynx",
-          "members": 4257,
-          "online": 1598,
+          "members": 4298,
+          "online": 1758,
           "icon": "https://cdn.discordapp.com/icons/1534485185427538022/f48ce26e26b547158554852f44626b94.png?size=128",
           "tag": "LYNX",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1534485185427538022/2d8bea68b3152b52858942d2bc854cc7.png?size=32"
@@ -4658,6 +5263,51 @@
           "debug.getconstants"
         ]
       },
+      "standards": {
+        "kind": "s",
+        "id": "3b030545c8",
+        "url": "https://myriad.tools/view/s/3b030545c8",
+        "executorVersion": "1.748",
+        "platform": "windows",
+        "generated": "2026-11-28T10:18:43.000Z",
+        "tested": 141,
+        "passed": 136,
+        "failed": 5,
+        "excluded": 0,
+        "rate": 96,
+        "failures": [
+          {
+            "category": "debug",
+            "name": "debug.getupvalues",
+            "status": 500,
+            "message": "Should error with C closures"
+          },
+          {
+            "category": "Closures",
+            "name": "getfunctionhash",
+            "status": 500,
+            "message": "Passed when given a lua standard C closure"
+          },
+          {
+            "category": "Instances",
+            "name": "cloneref",
+            "status": 500,
+            "message": "The new xref does not contain the same metadata as the original"
+          },
+          {
+            "category": "Instances",
+            "name": "getnilinstances",
+            "status": 0,
+            "message": ":10291: attempt to call a table value"
+          },
+          {
+            "category": "Reflection",
+            "name": "gethiddenproperty",
+            "status": 500,
+            "message": "Write-only hidden property value incorrect"
+          }
+        ]
+      },
       "slug": "lynx",
       "title": "Lynx",
       "description": "Lynx is a Roblox script executor for Windows. Features include script decompilation, RakNet support, and support for multiple Roblox instances.",
@@ -4692,8 +5342,8 @@
           "discordServers": {
             "https://discord.gg/YhtuX5vD4s": {
               "name": "Lynx",
-              "members": 4257,
-              "online": 1598,
+              "members": 4298,
+              "online": 1758,
               "icon": "https://cdn.discordapp.com/icons/1534485185427538022/f48ce26e26b547158554852f44626b94.png?size=128",
               "tag": "LYNX",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1534485185427538022/2d8bea68b3152b52858942d2bc854cc7.png?size=32"
@@ -4817,6 +5467,51 @@
               "base64_decode",
               "debug.getconstants"
             ]
+          },
+          "standards": {
+            "kind": "s",
+            "id": "3b030545c8",
+            "url": "https://myriad.tools/view/s/3b030545c8",
+            "executorVersion": "1.748",
+            "platform": "windows",
+            "generated": "2026-11-28T10:18:43.000Z",
+            "tested": 141,
+            "passed": 136,
+            "failed": 5,
+            "excluded": 0,
+            "rate": 96,
+            "failures": [
+              {
+                "category": "debug",
+                "name": "debug.getupvalues",
+                "status": 500,
+                "message": "Should error with C closures"
+              },
+              {
+                "category": "Closures",
+                "name": "getfunctionhash",
+                "status": 500,
+                "message": "Passed when given a lua standard C closure"
+              },
+              {
+                "category": "Instances",
+                "name": "cloneref",
+                "status": 500,
+                "message": "The new xref does not contain the same metadata as the original"
+              },
+              {
+                "category": "Instances",
+                "name": "getnilinstances",
+                "status": 0,
+                "message": ":10291: attempt to call a table value"
+              },
+              {
+                "category": "Reflection",
+                "name": "gethiddenproperty",
+                "status": 500,
+                "message": "Write-only hidden property value incorrect"
+              }
+            ]
           }
         }
       ],
@@ -4840,7 +5535,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 548,
+      "popularity": 589,
       "updateHistory": [
         {
           "platform": "windows",
@@ -4865,14 +5560,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-22T18:06:01.758Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 435946,
-          "uptimePercent": 50.3,
+          "uptimePercent": 54.2,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 81.8,
+      "averageUptimePercent": 83.1,
       "averageUpdateTimeSeconds": 155423
     },
     {
@@ -4889,8 +5584,8 @@
       "discordServers": {
         "https://discord.gg/Olemad": {
           "name": "Madium",
-          "members": 266039,
-          "online": 47606,
+          "members": 266657,
+          "online": 51926,
           "icon": "https://cdn.discordapp.com/icons/1483453559692595252/eb49d3ac7ca9be4c5c64de7d8bb1de21.png?size=128",
           "tag": "MAD",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1483453559692595252/a0b09f9af6d2ac1e8336123112ceb5c6.png?size=32"
@@ -5021,6 +5716,7 @@
           "id": "4b35944f0f",
           "url": "https://myriad.tools/view/v/4b35944f0f",
           "executorVersion": "2.0.0",
+          "platform": "windows",
           "generated": "2026-11-02T14:36:52.000Z",
           "checked": 158,
           "secured": 158,
@@ -5031,6 +5727,20 @@
           "vulnerabilities": [],
           "unclear": []
         }
+      },
+      "standards": {
+        "kind": "s",
+        "id": "a80f1498ce",
+        "url": "https://myriad.tools/view/s/a80f1498ce",
+        "executorVersion": "2.0.0",
+        "platform": "windows",
+        "generated": "2026-11-02T14:37:25.000Z",
+        "tested": 140,
+        "passed": 140,
+        "failed": 0,
+        "excluded": 0,
+        "rate": 100,
+        "failures": []
       },
       "slug": "madium",
       "title": "Madium",
@@ -5064,8 +5774,8 @@
           "discordServers": {
             "https://discord.gg/Olemad": {
               "name": "Madium",
-              "members": 266039,
-              "online": 47606,
+              "members": 266657,
+              "online": 51926,
               "icon": "https://cdn.discordapp.com/icons/1483453559692595252/eb49d3ac7ca9be4c5c64de7d8bb1de21.png?size=128",
               "tag": "MAD",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1483453559692595252/a0b09f9af6d2ac1e8336123112ceb5c6.png?size=32"
@@ -5196,6 +5906,7 @@
               "id": "4b35944f0f",
               "url": "https://myriad.tools/view/v/4b35944f0f",
               "executorVersion": "2.0.0",
+              "platform": "windows",
               "generated": "2026-11-02T14:36:52.000Z",
               "checked": 158,
               "secured": 158,
@@ -5206,6 +5917,20 @@
               "vulnerabilities": [],
               "unclear": []
             }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "a80f1498ce",
+            "url": "https://myriad.tools/view/s/a80f1498ce",
+            "executorVersion": "2.0.0",
+            "platform": "windows",
+            "generated": "2026-11-02T14:37:25.000Z",
+            "tested": 140,
+            "passed": 140,
+            "failed": 0,
+            "excluded": 0,
+            "rate": 100,
+            "failures": []
           }
         }
       ],
@@ -5229,7 +5954,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 21098,
+      "popularity": 21225,
       "updateHistory": [
         {
           "platform": "windows",
@@ -5308,7 +6033,7 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T17:25:07.042Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 1492,
           "uptimePercent": 99.8,
           "live": true
@@ -5334,8 +6059,8 @@
       "discordServers": {
         "https://discord.gg/olemad": {
           "name": "Madium",
-          "members": 266039,
-          "online": 47606,
+          "members": 266657,
+          "online": 51926,
           "icon": "https://cdn.discordapp.com/icons/1483453559692595252/eb49d3ac7ca9be4c5c64de7d8bb1de21.png?size=128",
           "tag": "MAD",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1483453559692595252/a0b09f9af6d2ac1e8336123112ceb5c6.png?size=32"
@@ -5400,8 +6125,8 @@
           "discordServers": {
             "https://discord.gg/olemad": {
               "name": "Madium",
-              "members": 266039,
-              "online": 47606,
+              "members": 266657,
+              "online": 51926,
               "icon": "https://cdn.discordapp.com/icons/1483453559692595252/eb49d3ac7ca9be4c5c64de7d8bb1de21.png?size=128",
               "tag": "MAD",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1483453559692595252/a0b09f9af6d2ac1e8336123112ceb5c6.png?size=32"
@@ -5448,7 +6173,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 501,
+      "popularity": 509,
       "updateHistory": [
         {
           "platform": "windows",
@@ -5509,14 +6234,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-20T15:04:46.499Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 252271,
-          "uptimePercent": 71.2,
+          "uptimePercent": 73.5,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 70.5,
+      "averageUptimePercent": 70.9,
       "averageUpdateTimeSeconds": 184002
     },
     {
@@ -5535,8 +6260,8 @@
       "discordServers": {
         "https://discord.gg/projectreal": {
           "name": "Real",
-          "members": 346022,
-          "online": 71405,
+          "members": 347496,
+          "online": 84228,
           "icon": "https://cdn.discordapp.com/icons/1497654383234515131/33d57894806525e47e47f5719c2082f3.png?size=128",
           "tag": "REAL",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1497654383234515131/ec60c5e6d1f14d3bbff586e2e0b9e54e.png?size=32"
@@ -5674,6 +6399,7 @@
           "id": "1413dfab3c",
           "url": "https://myriad.tools/view/v/1413dfab3c",
           "executorVersion": "2.7.8",
+          "platform": null,
           "generated": "2026-10-18T15:31:17.000Z",
           "checked": 159,
           "secured": 159,
@@ -5684,6 +6410,27 @@
           "vulnerabilities": [],
           "unclear": []
         }
+      },
+      "standards": {
+        "kind": "s",
+        "id": "28695702ca",
+        "url": "https://myriad.tools/view/s/28695702ca",
+        "executorVersion": "3.2.2",
+        "platform": "windows",
+        "generated": "2026-11-23T06:53:42.000Z",
+        "tested": 141,
+        "passed": 140,
+        "failed": 1,
+        "excluded": 0,
+        "rate": 99,
+        "failures": [
+          {
+            "category": "Environment",
+            "name": "filtergc",
+            "status": 500,
+            "message": "filtergc did not return a list containing the named function"
+          }
+        ]
       },
       "slug": "real",
       "title": "Real",
@@ -5750,8 +6497,8 @@
           "discordServers": {
             "https://discord.gg/projectreal": {
               "name": "Real",
-              "members": 346022,
-              "online": 71405,
+              "members": 347496,
+              "online": 84228,
               "icon": "https://cdn.discordapp.com/icons/1497654383234515131/33d57894806525e47e47f5719c2082f3.png?size=128",
               "tag": "REAL",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1497654383234515131/ec60c5e6d1f14d3bbff586e2e0b9e54e.png?size=32"
@@ -5889,6 +6636,7 @@
               "id": "1413dfab3c",
               "url": "https://myriad.tools/view/v/1413dfab3c",
               "executorVersion": "2.7.8",
+              "platform": null,
               "generated": "2026-10-18T15:31:17.000Z",
               "checked": 159,
               "secured": 159,
@@ -5899,6 +6647,27 @@
               "vulnerabilities": [],
               "unclear": []
             }
+          },
+          "standards": {
+            "kind": "s",
+            "id": "28695702ca",
+            "url": "https://myriad.tools/view/s/28695702ca",
+            "executorVersion": "3.2.2",
+            "platform": "windows",
+            "generated": "2026-11-23T06:53:42.000Z",
+            "tested": 141,
+            "passed": 140,
+            "failed": 1,
+            "excluded": 0,
+            "rate": 99,
+            "failures": [
+              {
+                "category": "Environment",
+                "name": "filtergc",
+                "status": 500,
+                "message": "filtergc did not return a list containing the named function"
+              }
+            ]
           }
         }
       ],
@@ -5925,7 +6694,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 20318,
+      "popularity": 20547,
       "updateHistory": [
         {
           "platform": "windows",
@@ -6022,9 +6791,9 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T22:20:02.775Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 19187,
-          "uptimePercent": 97.8,
+          "uptimePercent": 98,
           "live": true
         }
       ],
@@ -6048,8 +6817,8 @@
       "discordServers": {
         "https://discord.gg/serotonin": {
           "name": "Serotonin",
-          "members": 16783,
-          "online": 3071,
+          "members": 16777,
+          "online": 2854,
           "icon": "https://cdn.discordapp.com/icons/1388071156032077906/a_fecfac4671c144563648a1581aa1b575.png?size=128",
           "tag": "SERO",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1388071156032077906/7b571a46a1266491cfabe2e362aad176.png?size=32"
@@ -6128,8 +6897,8 @@
           "discordServers": {
             "https://discord.gg/serotonin": {
               "name": "Serotonin",
-              "members": 16783,
-              "online": 3071,
+              "members": 16777,
+              "online": 2854,
               "icon": "https://cdn.discordapp.com/icons/1388071156032077906/a_fecfac4671c144563648a1581aa1b575.png?size=128",
               "tag": "SERO",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1388071156032077906/7b571a46a1266491cfabe2e362aad176.png?size=32"
@@ -6192,7 +6961,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 4207,
+      "popularity": 4209,
       "updateHistory": [
         {
           "platform": "windows",
@@ -6289,7 +7058,7 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-17T17:01:15.539Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 60,
           "uptimePercent": 100,
           "live": true
@@ -6313,8 +7082,8 @@
       "discordServers": {
         "https://discord.gg/4QmWjQCgzV": {
           "name": "Severe",
-          "members": 18913,
-          "online": 3162,
+          "members": 18907,
+          "online": 2984,
           "icon": "https://cdn.discordapp.com/icons/876072383033798667/4e80cdfbaf0045d1416b1631a22d597d.png?size=128",
           "tag": "SVRE",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/876072383033798667/4d6d0a54a28859fb2b8ce09ee98b6f72.png?size=32"
@@ -6378,8 +7147,8 @@
           "discordServers": {
             "https://discord.gg/4QmWjQCgzV": {
               "name": "Severe",
-              "members": 18913,
-              "online": 3162,
+              "members": 18907,
+              "online": 2984,
               "icon": "https://cdn.discordapp.com/icons/876072383033798667/4e80cdfbaf0045d1416b1631a22d597d.png?size=128",
               "tag": "SVRE",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/876072383033798667/4d6d0a54a28859fb2b8ce09ee98b6f72.png?size=32"
@@ -6429,7 +7198,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 1508,
+      "popularity": 1512,
       "updateHistory": [
         {
           "platform": "windows",
@@ -6540,8 +7309,8 @@
       "discordServers": {
         "https://discord.com/invite/6zSphHQXcF": {
           "name": "Wave",
-          "members": 99685,
-          "online": 15901,
+          "members": 99638,
+          "online": 16516,
           "icon": "https://cdn.discordapp.com/icons/1376842062007111750/dcd9cf68b9e2553f4d47b81b4b3eab83.png?size=128",
           "tag": "WAVE",
           "badge": "https://cdn.discordapp.com/guild-tag-badges/1376842062007111750/7369c8df43ad23a58989ef56be2a20f2.png?size=32"
@@ -6680,6 +7449,20 @@
           "debug.getconstants"
         ]
       },
+      "standards": {
+        "kind": "s",
+        "id": "433f300211",
+        "url": "https://myriad.tools/view/s/433f300211",
+        "executorVersion": "1.6.0",
+        "platform": null,
+        "generated": "2026-10-30T16:35:40.000Z",
+        "tested": 140,
+        "passed": 140,
+        "failed": 0,
+        "excluded": 0,
+        "rate": 100,
+        "failures": []
+      },
       "slug": "wave",
       "title": "Wave",
       "description": "Wave is a Roblox script executor for Windows. Features include script decompilation, RakNet support, and support for multiple Roblox instances.",
@@ -6714,8 +7497,8 @@
           "discordServers": {
             "https://discord.com/invite/6zSphHQXcF": {
               "name": "Wave",
-              "members": 99685,
-              "online": 15901,
+              "members": 99638,
+              "online": 16516,
               "icon": "https://cdn.discordapp.com/icons/1376842062007111750/dcd9cf68b9e2553f4d47b81b4b3eab83.png?size=128",
               "tag": "WAVE",
               "badge": "https://cdn.discordapp.com/guild-tag-badges/1376842062007111750/7369c8df43ad23a58989ef56be2a20f2.png?size=32"
@@ -6853,6 +7636,20 @@
               "base64_decode",
               "debug.getconstants"
             ]
+          },
+          "standards": {
+            "kind": "s",
+            "id": "433f300211",
+            "url": "https://myriad.tools/view/s/433f300211",
+            "executorVersion": "1.6.0",
+            "platform": null,
+            "generated": "2026-10-30T16:35:40.000Z",
+            "tested": 140,
+            "passed": 140,
+            "failed": 0,
+            "excluded": 0,
+            "rate": 100,
+            "failures": []
           }
         }
       ],
@@ -6874,7 +7671,7 @@
       "inviteOnly": false,
       "warning": false,
       "warningMessage": "",
-      "popularity": 4112,
+      "popularity": 4124,
       "updateHistory": [
         {
           "platform": "windows",
@@ -6971,14 +7768,14 @@
           "version": "version-2c6fd5e09aaf4cfa",
           "detectedAt": "2026-11-17T17:00:15.000Z",
           "updatedAt": "2026-11-19T00:50:28.541Z",
-          "periodEndedAt": "2026-11-27T20:44:00.000Z",
+          "periodEndedAt": "2026-11-28T17:13:00.000Z",
           "updateTimeSeconds": 114613,
-          "uptimePercent": 86.9,
+          "uptimePercent": 88,
           "live": true
         }
       ],
       "pendingReleases": [],
-      "averageUptimePercent": 84.7,
+      "averageUptimePercent": 85,
       "averageUpdateTimeSeconds": 111540
     }
   ],
@@ -7104,6 +7901,7 @@
     "suncExplanation": "Checks that the functions scripts rely on give the right result. Higher means more scripts run as written.",
     "resultSummaries": {
       "sunc": "Checks that the functions scripts rely on give the right result. Higher means more scripts run as written.",
+      "myriad-standards": "Myriad's own check that script functions behave the way the common standard says. Higher means more scripts run as written.",
       "myriad": "Checks for weak spots a harmful script could abuse. Higher means the software is harder to attack.",
       "uptime": "How much of each Roblox update the software worked for, and how fast it was fixed after one.",
       "connection": "How often our checks reached the software's servers over the last day."
@@ -7364,11 +8162,11 @@
     ]
   },
   "stale": false,
-  "checkedAt": "2026-11-27T20:44:24.000Z",
-  "fetchedAt": "2026-11-27T20:44:39.530Z",
-  "bridgeFetchedAt": "2026-11-27T20:45:12.597Z",
+  "checkedAt": "2026-11-28T17:12:56.000Z",
+  "fetchedAt": "2026-11-28T17:13:07.075Z",
+  "bridgeFetchedAt": "2026-11-28T17:13:45.155Z",
   "snapshot": {
     "source": "voxlis",
-    "fetchedAt": "2026-11-27T20:45:12.598Z"
+    "fetchedAt": "2026-11-28T17:13:45.155Z"
   }
 }

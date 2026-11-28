@@ -28,3 +28,8 @@ await cp(join(distRoot, "catalog"), join(projectRoot, "catalog"), {
   recursive: true,
   force: true,
 });
+
+await cp(join(distRoot, "fonts"), join(projectRoot, "fonts"), {
+  recursive: true,
+  force: true,
+});

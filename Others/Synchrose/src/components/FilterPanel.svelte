@@ -1,27 +1,266 @@
 <script lang="ts">
-  import type { CatalogFilters } from "../lib/catalog/model";
+  import type { CatalogFilters, Platform } from "../lib/catalog/model";
   import { FEATURE_OPTIONS } from "../lib/catalog/features";
-  interface Props {
+  type SelectKey =
+    | "working"
+    | "source"
+    | "detection"
+    | "price"
+    | "valueRating"
+    | "type"
+    | "key"
+    | "sunc";
+  interface SelectFilter {
+    key: SelectKey;
+    label: string;
+    options: [string, string][];
+  }
+  let {
+    filters,
+    onfilterschange,
+    onreset,
+  }: {
     filters: CatalogFilters;
-    resultCount: number;
-    totalCount: number;
     onfilterschange: (filters: CatalogFilters) => void;
     onreset: () => void;
-  }
-  let { filters, resultCount, totalCount, onfilterschange, onreset }: Props =
-    $props();
+  } = $props();
+
+  let advancedPanel: HTMLDetailsElement;
+  const platforms: { value: Platform; label: string }[] = [
+    { value: "windows", label: "Windows" },
+    { value: "mac", label: "macOS" },
+    { value: "android", label: "Android" },
+    { value: "ios", label: "iOS" },
+  ];
+  const primary: SelectFilter[] = [
+    {
+      key: "working",
+      label: "Status",
+      options: [
+        ["all", "All statuses"],
+        ["working", "Working"],
+        ["mixed", "Mixed reports"],
+        ["broken", "Outdated"],
+        ["unknown", "Unknown"],
+      ],
+    },
+    {
+      key: "source",
+      label: "Source",
+      options: [
+        ["all", "All sources"],
+        ["multi", "2+ sources"],
+        ["weao", "WEAO"],
+        ["voxlis", "Voxlis"],
+        ["pulsery", "Pulsery"],
+        ["bypass", "bypass.tools"],
+      ],
+    },
+  ];
+  const advanced: SelectFilter[] = [
+    {
+      key: "price",
+      label: "Price",
+      options: [
+        ["all", "Free and paid"],
+        ["free", "Free"],
+        ["paid", "Paid"],
+      ],
+    },
+    {
+      key: "detection",
+      label: "Detection",
+      options: [
+        ["all", "All detection reports"],
+        ["undetected", "Undetected"],
+        ["client-mod-only", "Client-mod bypass"],
+        ["detected", "Detected"],
+        ["mixed", "Mixed reports"],
+        ["unknown", "Unknown"],
+      ],
+    },
+    {
+      key: "type",
+      label: "Type",
+      options: [
+        ["all", "All types"],
+        ...[
+          "Internal",
+          "External",
+          "Aimbot",
+          "Server-side",
+          "Kernel",
+          "Unknown",
+        ].map((value): [string, string] => [value, value]),
+      ],
+    },
+    {
+      key: "key",
+      label: "Key system",
+      options: [
+        ["all", "Any key setup"],
+        ["keyless", "Keyless"],
+        ["keysystem", "Key system"],
+      ],
+    },
+    {
+      key: "sunc",
+      label: "sUNC",
+      options: [
+        ["all", "Any sUNC report"],
+        ["100", "100%"],
+        ["80", "80%+"],
+        ["50", "50%+"],
+        ["measured", "Score reported"],
+        ["unknown", "Not reported"],
+      ],
+    },
+    {
+      key: "valueRating",
+      label: "Price value",
+      options: [
+        ["all", "Any value"],
+        ["good", "Good"],
+        ["fair", "Fair"],
+        ["expensive", "Expensive"],
+        ["unknown", "Unknown"],
+      ],
+    },
+  ];
+  const flags = [
+    { key: "verified" as const, label: "Source’s Verified badge" },
+    { key: "trending" as const, label: "Trending" },
+    { key: "warning" as const, label: "Warning reported" },
+  ];
+
   function update<K extends keyof CatalogFilters>(
     key: K,
     value: CatalogFilters[K],
   ) {
     onfilterschange({ ...filters, [key]: value });
   }
+  function select(key: SelectKey, value: string) {
+    onfilterschange({ ...filters, [key]: value });
+  }
+  function togglePlatform(platform: Platform) {
+    const selected = filters.platforms || [];
+    update(
+      "platforms",
+      selected.includes(platform)
+        ? selected.filter((value) => value !== platform)
+        : [...selected, platform],
+    );
+  }
+  function toggleFeature(feature: string) {
+    const selected = filters.tags || [];
+    update(
+      "tags",
+      selected.includes(feature)
+        ? selected.filter((value) => value !== feature)
+        : [...selected, feature],
+    );
+  }
+
+  let active = $derived.by(() => {
+    const chips: { id: string; label: string; clear: () => void }[] = [];
+    if (filters.search)
+      chips.push({
+        id: "search",
+        label: "Search: " + filters.search,
+        clear: () => update("search", ""),
+      });
+    for (const field of [...primary, ...advanced]) {
+      const value = filters[field.key];
+      if (value && value !== "all")
+        chips.push({
+          id: field.key,
+          label:
+            field.label +
+            ": " +
+            (field.options.find(([key]) => key === value)?.[1] || value),
+          clear: () => select(field.key, "all"),
+        });
+    }
+    for (const platform of filters.platforms || [])
+      chips.push({
+        id: platform,
+        label:
+          platforms.find((item) => item.value === platform)?.label || platform,
+        clear: () =>
+          update(
+            "platforms",
+            filters.platforms?.filter((value) => value !== platform),
+          ),
+      });
+    for (const feature of filters.tags || [])
+      chips.push({
+        id: feature,
+        label: feature,
+        clear: () =>
+          update(
+            "tags",
+            filters.tags?.filter((value) => value !== feature),
+          ),
+      });
+    for (const flag of flags)
+      if (filters[flag.key])
+        chips.push({
+          id: flag.key,
+          label: flag.label,
+          clear: () => update(flag.key, false),
+        });
+    if (filters.showInsecure === false)
+      chips.push({
+        id: "insecure",
+        label: "Insecure hidden",
+        clear: () => update("showInsecure", true),
+      });
+    if (filters.showInviteOnly === false)
+      chips.push({
+        id: "invite",
+        label: "Invite-only hidden",
+        clear: () => update("showInviteOnly", true),
+      });
+    return chips;
+  });
+  let advancedCount = $derived(
+    active.filter(
+      (chip) =>
+        ![
+          "search",
+          "working",
+          "source",
+          ...platforms.map((item) => item.value),
+        ].includes(chip.id),
+    ).length,
+  );
 </script>
 
+<svelte:window
+  onpointerdown={(event) => {
+    if (
+      advancedPanel?.open &&
+      event.target instanceof Node &&
+      !advancedPanel.contains(event.target)
+    )
+      advancedPanel.open = false;
+  }}
+  onkeydown={(event) => {
+    if (
+      event.key === "Escape" &&
+      advancedPanel?.open &&
+      !document.querySelector("dialog[open]")
+    ) {
+      advancedPanel.open = false;
+      advancedPanel.querySelector("summary")?.focus();
+      event.preventDefault();
+    }
+  }}
+/>
 <section class="filter-panel" aria-label="Catalog controls">
   <div class="primary-controls">
     <label class="search-control">
-      <span class="sr-only">Search exploits</span>
+      <span class="sr-only">Search reports</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"
         ></path>
@@ -30,257 +269,130 @@
         type="search"
         value={filters.search}
         oninput={(event) => update("search", event.currentTarget.value)}
-        placeholder="Search exploit, platform, or feature"
+        placeholder="Search executors, platforms or features"
         autocomplete="off"
+        aria-keyshortcuts="Control+k Meta+k"
       />
-      <kbd>/</kbd>
+      <kbd>Ctrl K</kbd>
     </label>
-    <fieldset class="filter-checks">
-      <legend>Platforms · any selected</legend>
-      {#each ["windows", "mac", "android", "ios"] as platform}
-        <label>
-          <input
-            type="checkbox"
-            checked={filters.platforms?.includes(platform as "windows")}
-            onchange={(event) =>
-              update(
-                "platforms",
-                (event.currentTarget.checked
-                  ? [...(filters.platforms || []), platform]
-                  : (filters.platforms || []).filter(
-                      (p) => p !== platform,
-                    )) as CatalogFilters["platforms"],
-              )}
-          />{platform === "mac"
-            ? "macOS"
-            : platform === "ios"
-              ? "iOS"
-              : platform[0].toUpperCase() + platform.slice(1)}
-        </label>
-      {/each}
-    </fieldset>
-    <label>
-      <span>Status</span><select
-        value={filters.working}
-        onchange={(event) =>
-          update(
-            "working",
-            event.currentTarget.value as CatalogFilters["working"],
-          )}
-      >
-        <option value="all">Every status</option><option value="working">
-          Working
-        </option><option value="mixed">Mixed reports</option>
-        <option value="broken">Outdated</option><option value="unknown">
-          Unknown
-        </option>
-      </select>
-    </label>
-    <label>
-      <span>Source</span><select
-        value={filters.source}
-        onchange={(event) =>
-          update(
-            "source",
-            event.currentTarget.value as CatalogFilters["source"],
-          )}
-      >
-        <option value="all">All sources</option><option value="multi">
-          Listed by 2+ sources
-        </option><option value="weao">WEAO</option>
-        <option value="voxlis">Voxlis</option><option value="pulsery">
-          Pulsery
-        </option><option value="bypass">bypass.tools</option>
-      </select>
-    </label>
-  </div>
-  <div class="control-footer">
-    <p><strong>{resultCount}</strong> of {totalCount} exploits</p>
-    <div class="control-actions">
-      <details class="advanced-filters">
-        <summary>More filters</summary>
-        <div class="advanced-grid">
-          <label>
-            <span>Detection</span><select
-              value={filters.detection}
-              onchange={(event) =>
-                update(
-                  "detection",
-                  event.currentTarget.value as CatalogFilters["detection"],
-                )}
-            >
-              <option value="all">Any detection report</option><option
-                value="undetected"
-              >
-                Undetected
-              </option>
-              <option value="client-mod-only">Client-mod bypass</option><option
-                value="detected"
-              >
-                Detected
-              </option>
-              <option value="mixed">Mixed reports</option><option
-                value="unknown"
-              >
-                Unknown
-              </option>
-            </select>
-          </label>
-          <label>
-            <span>Price</span><select
-              value={filters.price}
-              onchange={(event) =>
-                update(
-                  "price",
-                  event.currentTarget.value as CatalogFilters["price"],
-                )}
-            >
-              <option value="all">Free and paid</option><option value="free">
-                Free
-              </option><option value="paid">Paid</option>
-            </select>
-          </label>
-          <fieldset class="filter-checks">
-            <legend>Features · all selected</legend>
-            {#each FEATURE_OPTIONS.filter((f) => !["Key system", "Keyless"].includes(f)) as feature}<label>
-                <input
-                  type="checkbox"
-                  checked={filters.tags?.includes(feature)}
-                  onchange={(event) =>
-                    update(
-                      "tags",
-                      event.currentTarget.checked
-                        ? [...(filters.tags || []), feature]
-                        : (filters.tags || []).filter((f) => f !== feature),
-                    )}
-                />{feature}
-              </label>{/each}
-          </fieldset>
-          <fieldset class="filter-checks">
-            <legend>Show only</legend>
-            {#each ["verified", "trending", "warning"] as flag}<label>
-                <input
-                  type="checkbox"
-                  checked={Boolean(filters[flag as "verified"])}
-                  onchange={(event) =>
-                    update(flag as "verified", event.currentTarget.checked)}
-                />{flag === "verified"
-                  ? "Source’s Verified badge"
-                  : flag[0].toUpperCase() + flag.slice(1)}
-              </label>{/each}
-          </fieldset>
-          <fieldset class="filter-checks">
-            <legend>Visibility</legend>
-            <label>
-              <input
-                type="checkbox"
-                checked={filters.showInsecure !== false}
-                onchange={(event) =>
-                  update("showInsecure", event.currentTarget.checked)}
-              />Include insecure
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={filters.showInviteOnly !== false}
-                onchange={(event) =>
-                  update("showInviteOnly", event.currentTarget.checked)}
-              />Include invite-only
-            </label>
-          </fieldset>
-          <label>
-            <span>Price value</span><select
-              value={filters.valueRating || "all"}
-              onchange={(event) =>
-                update("valueRating", event.currentTarget.value)}
-            >
-              <option value="all">Any value</option><option value="good">
-                Good
-              </option><option value="fair">Fair</option><option
-                value="expensive"
-              >
-                Expensive
-              </option><option value="unknown">Unknown</option>
-            </select><small>
-              Legacy price heuristic; no currency conversion.
-            </small>
-          </label>
-          <label>
-            <span>Type</span><select
-              value={filters.type}
-              onchange={(event) => update("type", event.currentTarget.value)}
-            >
-              <option value="all">
-                All types
-              </option>{#each ["Internal", "External", "Aimbot", "Server-side", "Kernel", "Unknown"] as type}<option
-                  value={type}
-                >
-                  {type}
-                </option>{/each}
-            </select>
-          </label>
-          <label>
-            <span>Key system</span><select
-              value={filters.key}
-              onchange={(event) =>
-                update(
-                  "key",
-                  event.currentTarget.value as CatalogFilters["key"],
-                )}
-            >
-              <option value="all">Any key setup</option><option value="keyless">
-                Keyless
-              </option><option value="keysystem">Key system</option>
-            </select>
-          </label>
-          <label>
-            <span>sUNC</span><select
-              value={filters.sunc}
-              onchange={(event) =>
-                update(
-                  "sunc",
-                  event.currentTarget.value as CatalogFilters["sunc"],
-                )}
-            >
-              <option value="all">Any sUNC report</option><option value="100">
-                100%
-              </option><option value="80">80%+</option><option value="50">
-                50%+
-              </option><option value="measured">Score reported</option><option
-                value="unknown"
-              >
-                Not reported
-              </option>
-            </select>
-          </label>
-          <label>
-            <span>Sort</span><select
-              value={filters.sort}
-              onchange={(event) =>
-                update(
-                  "sort",
-                  event.currentTarget.value as CatalogFilters["sort"],
-                )}
-            >
-              <option value="status">Status</option><option value="sources">
-                Source coverage
-              </option><option value="sunc">sUNC</option><option value="name">
-                Name
-              </option>
-              <option value="popular">
-                Popularity (trending / review count)
-              </option><option value="random">Random</option><option
-                value="price"
-              >
-                Price low to high
-              </option><option value="value">Best value</option>
-            </select>
-          </label>
-        </div>
-      </details>
-      <button class="reset-button" type="button" onclick={onreset}>
-        Reset
-      </button>
+    <div class="filter-fields">
+      {#each primary as field}<label class="select-control">
+          <span>{field.label}</span>
+          <select
+            value={filters[field.key] || "all"}
+            onchange={(event) => select(field.key, event.currentTarget.value)}
+          >
+            {#each field.options as [value, label]}<option {value}>
+                {label}
+              </option>{/each}
+          </select>
+        </label>{/each}
     </div>
   </div>
+  <div class="filter-options">
+    <fieldset class="platform-filters">
+      <legend class="sr-only">Platforms, match any selected</legend>
+      <span aria-hidden="true">Platform</span>
+      {#each platforms as platform}<label
+          class="platform-chip"
+          class:is-active={filters.platforms?.includes(platform.value)}
+        >
+          <input
+            type="checkbox"
+            checked={filters.platforms?.includes(platform.value)}
+            onchange={() => togglePlatform(platform.value)}
+          />
+          {platform.label}
+        </label>{/each}
+    </fieldset>
+    <details class="advanced-filters" bind:this={advancedPanel}>
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="2"
+          ></circle><circle cx="13" cy="10" r="2"></circle><circle
+            cx="8"
+            cy="15"
+            r="2"
+          ></circle>
+        </svg>
+        <span class="filter-button-label">
+          <span class="filter-more">More{" "}</span>filters
+        </span>{#if advancedCount}<span class="selection-count">
+            {advancedCount}
+          </span>{/if}
+      </summary>
+      <div class="advanced-grid">
+        {#each advanced as field}<label>
+            <span>{field.label}</span>
+            <select
+              value={filters[field.key] || "all"}
+              onchange={(event) => select(field.key, event.currentTarget.value)}
+            >
+              {#each field.options as [value, label]}<option {value}>
+                  {label}
+                </option>{/each}
+            </select>
+            {#if field.key === "valueRating"}<small>
+                Source price heuristic; currencies are not converted.
+              </small>{/if}
+          </label>{/each}
+        <fieldset class="filter-checks">
+          <legend>Features, match all selected</legend>
+          {#each FEATURE_OPTIONS.filter((feature) => !["Key system", "Keyless"].includes(feature)) as feature}<label>
+              <input
+                type="checkbox"
+                checked={filters.tags?.includes(feature)}
+                onchange={() => toggleFeature(feature)}
+              />{feature}
+            </label>{/each}
+        </fieldset>
+        <fieldset class="filter-checks">
+          <legend>Source badges</legend>
+          {#each flags as flag}<label>
+              <input
+                type="checkbox"
+                checked={Boolean(filters[flag.key])}
+                onchange={(event) =>
+                  update(flag.key, event.currentTarget.checked)}
+              />{flag.label}
+            </label>{/each}
+        </fieldset>
+        <fieldset class="filter-checks">
+          <legend>Visibility</legend>
+          <label>
+            <input
+              type="checkbox"
+              checked={filters.showInsecure !== false}
+              onchange={(event) =>
+                update("showInsecure", event.currentTarget.checked)}
+            />Include insecure
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={filters.showInviteOnly !== false}
+              onchange={(event) =>
+                update("showInviteOnly", event.currentTarget.checked)}
+            />Include invite-only
+          </label>
+        </fieldset>
+      </div>
+    </details>
+  </div>
+  {#if active.length}
+    <div class="active-filters" aria-label="Active filters">
+      {#each active as chip (chip.id)}<button
+          type="button"
+          onclick={chip.clear}
+          aria-label={"Remove " + chip.label}
+        >
+          <span>{chip.label}</span><svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m5 5 6 6M11 5l-6 6"></path>
+          </svg>
+        </button>{/each}
+      <button class="reset-button" type="button" onclick={onreset}>
+        Clear all
+      </button>
+    </div>
+  {/if}
 </section>

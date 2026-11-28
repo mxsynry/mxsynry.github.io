@@ -91,6 +91,7 @@
       </a>.
     </p>
   </aside>
+  <a class="guide-return" href="#catalog">Back to catalog</a>
 </section>
 
 <style>
@@ -106,7 +107,7 @@
   h3 {
     margin: 0 0 12px;
     color: var(--amber);
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
   a {
     color: var(--violet-soft);
@@ -116,7 +117,7 @@
     max-width: 86ch;
     margin: 16px 0 24px;
     color: #cbc3d4;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
   }
   dl {
@@ -133,7 +134,7 @@
   dt {
     margin: 0;
     font:
-      600 0.85rem/1.7 Inter,
+      600 0.9375rem/1.7 Inter,
       sans-serif;
     text-transform: none;
     letter-spacing: normal;
@@ -143,7 +144,7 @@
     overflow: visible;
     white-space: normal;
     font:
-      0.85rem/1.7 Inter,
+      0.9375rem/1.7 Inter,
       sans-serif;
     color: #cbc3d4;
   }
@@ -157,7 +158,7 @@
     max-width: 90ch;
     margin: 12px 0 0;
     color: #cbc3d4;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
   }
   @media (max-width: 760px) {

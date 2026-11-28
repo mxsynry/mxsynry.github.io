@@ -181,13 +181,13 @@
   a {
     color: var(--violet-soft);
     text-underline-offset: 3px;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
   .guide-intro,
   .guide-footnote {
     max-width: 86ch;
     color: #cbc3d4;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
   }
   .guide-intro {
@@ -196,7 +196,7 @@
   .guide-footnote {
     margin: 16px 0 0;
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
   .term-list {
     border-top: 1px solid var(--line-strong);
@@ -230,16 +230,16 @@
   }
   summary strong {
     min-width: 190px;
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
   summary span {
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
   }
   .term-copy {
     max-width: 90ch;
     padding: 0 24px 24px 0;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
     color: #cbc3d4;
   }
