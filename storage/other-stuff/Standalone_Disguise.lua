@@ -2,16 +2,13 @@
 --959028788 atpaster Fleureavery, 2293855847 imCherry511 mxsynry, 7303329167 VampireRachie extar, 1942779387 kanphurich12345 NJ1, 2814169921 whywhywhywhyjustwhya sharkfallen,10394362390 ultimateaura27 SushiSigma, 8625608859 zxwnvc nuvn, 10747085267 Teto_Shenanigans Teto_Shenanigans, 5729496417 BumblingAnne BumblingAnne, 5365226172 BiGG BIGGAMING144, 1120303861 Petchji Petch_ji
 
 -- ========== CONFIGURATION ==========
-local DISGUISE_USER_ID = "whywhywhywhyjustwhya"             -- e.g. "Builderman" or 156
+local DISGUISE_USER_ID = "zxwnvc"             -- e.g. "Builderman" or 156
 
--- Use username/UserId for ambiguous in-server display names.
+-- Use a username or UserId for duplicate display names.
 local TARGET_PLAYER_IN_SERVER = nil             -- nil = use DISGUISE_USER_ID above
 local TARGET_PLAYER_MATCH = "auto"             -- "auto", "username", "displayName", "userId"
 
 local SHOW_STATUS_PANEL = false
-local UPDATE_PLAYER_CARD = true             -- Update the player card after clicking a player entry
-local UPDATE_CHAT_PREFIX = true
-local UPDATE_SETTINGS_PEOPLE = true
 local CHAT_COLOR_MODE = "auto" -- "auto", "target", "preserve"
 local CHAT_PREFIX_DEBUG = false -- Set true to inspect ChatPrefixLog
 local CHAT_PREFIX_LOG_LIMIT = 120
@@ -23,6 +20,7 @@ local CHAT_NAME_OVERRIDE = nil -- nil uses the disguise's display name
 -- Added before/after the game's existing [TAG] prefixes.
 local CHAT_TAGS_BEFORE = {
     -- {text="[RYU]", color="#FFAA44"},
+    {text="[DEVELOPER]", color="#FFAA44"},
 }
 local CHAT_TAGS_AFTER = {
     -- "[VIP]",
@@ -31,19 +29,19 @@ local STATUS_PANEL_SECONDS = 8
 local LOCAL_TEXT_LABEL_PATHS = {
     -- "HUD.PlayerName",
 }
--- Optional cosmetic UI fields, relative to PlayerGui or character.
+-- Custom thumbnail paths.
 local LOCAL_THUMBNAIL_FIELDS = {
     -- {root="playerGui", path="AvatarPreview.Portrait", kind="HeadShot", size=150},
     -- {root="character", path="Head.PreviewBillboard.Portrait", kind="HeadShot", size=150},
 }
 local QUIT = false                            -- Set true to revert everything and stop
-local MODE = 5                                -- 1=avatar + presentation, 2=presentation only, 3=avatar only, 4=GUI text only, 5=avatar + GUI text
-local USE_PRESET = false
-local SELECTED_PRESET = "Sh4rkle"             -- or "CAC_Avatar", "Sh4rkle", "don_tachyon", or 1, 2, 3, 4
+local MODE = 5                                -- 1=avatar + identity, 2=identity, 3=avatar, 4=GUI, 5=avatar + GUI
+local USE_PRESET = true
+local SELECTED_PRESET = "callie"             -- or "CAC_Avatar", "Sh4rkle", "don_tachyon", or 1, 2, 3, 4
 local FACELESS = true
 local HEADLESS = true
 local SPOOF_HUMANOID_NAMETAG = true           -- Set true if you want the nametag, false if it breaks the game
--- Old Workspace blacklist workaround (removed in QuietScoped):
+-- Old Workspace workaround:
 -- ["Workspace"] = true, -- I DONT KNOW WHY THIS FIXES BLOCK TALE'S ERROR BUT DISABLE THIS IF YOU WANT NAMETAGS AND BILLBOARD GUI CREDENTIAL SPOOFING TO WORK!!
 local RIG_READY_TIMEOUT = 15  -- Essential body parts only
 local APPEARANCE_READY_TIMEOUT = 1  -- R6 only
@@ -52,6 +50,23 @@ local CACHE_TARGET_AVATAR = true
 local AVATAR_CACHE_SECONDS = 300
 local AVATAR_PREPARE_TIMEOUT = 10
 local R15_PREFER_LIVE_APPEARANCE = true
+local R6_Converter_Girl = true               -- Convert default R15 body parts; preserve custom packages (e.g. Korblox)
+local R6_CONVERTER_DEFAULT_HEAD_ID = 109439203038981 -- VampireRachie head; only replaces a default R15 head
+local GIRL_R6_TORSO_ID = 48474356
+local GIRL_CONVERTER_PARTS = {
+    Torso = 104210528156519,
+    LeftArm = 125306292717540,
+    RightArm = 134304843829942,
+    LeftLeg = 95986238338296,
+    RightLeg = 113197045216633,
+}
+local NORMAL_CONVERTER_PARTS = {
+    Torso = 110496664617589,
+    LeftArm = 90916296030693,
+    RightArm = 95582795932509,
+    LeftLeg = 133236049565999,
+    RightLeg = 139607718,
+}
 local R15_ALIGN_FEET = true
 local R15_FIRST_PERSON_FADE = true
 local R15_SCALE_OVERRIDES = {                -- Empty = preserve target scales
@@ -73,7 +88,12 @@ local INTRO_SHOW_TARGET = true
 
 -- ========== VERIFICATION BADGE ==========
 local FORCE_VERIFIED = true                   -- Set true to show verified badge for disguised user
--- Fallback when PlayerIcon has no measurable geometry.
+local FORCE_PREMIUM = false                  -- Show the original Premium icon locally
+local FORCE_PLUS = false                     -- Show native Plus locally
+local FORCE_DIAMOND = true                 -- Alternate subscription diamond
+local FORCE_FRIEND = false                  -- Friend icon (visual only)
+local FORCE_DEVELOPER = true               -- Place developer icon (visual only)
+-- Fallback badge offsets.
 local BADGE_COLUMN_OFFSET = 20
 local BADGE_VERTICAL_OFFSET = 1.5  -- Move badge down
 local SHOW_BADGE_ON_REVERT = false            -- Set true to also show badge for your original account after revert
@@ -86,6 +106,9 @@ local CUSTOM_PLAYER_BADGES = {
     -- ["display:BIGG"] = {style="badges", badges={"verified","star"}},
     -- ["@SomeOtherUser"] = {style="badges", badges={"star", "premium"}},
     -- ["AnotherUser"] = {style="employee"},
+    -- ["SomePlayer"] = {style="plus"}, -- premium, diamond, friend, developer also supported
+    -- ["LegacyPremium"] = {style="premium_legacy"}, -- original 16px Premium texture
+    -- Manual rules override FORCE_*.
     -- ["EmojiUser"] = {style="emoji", value="🧌"},
     -- ["ImageUser"] = {style="image", value="rbxassetid://123456789"},
     -- [1234567890] = {style="none"},
@@ -94,13 +117,16 @@ local CUSTOM_PLAYER_DISPLAY_NAMES = {
     -- ["SomeUsername"] = "Custom display name",
     -- ["display:BIGG"] = "Custom name for any in-server player showing BIGG",
     -- [123456789] = "Custom display name",
+    -- ["OtherPlayer"] = {target="Builderman"}, -- Username, display name and avatar in local UI
+    -- [123456789] = {displayName="New Name", username="NewHandle", avatarUserId=156},
+    -- Put {style="auto"} in CUSTOM_PLAYER_BADGES to mirror the target's readable badges.
 }
 local MATCH_DISGUISED_ACCOUNT_BADGE = true
--- Avoid duplicating Roblox's native badge.
-local MIRROR_REAL_VERIFIED_FOR_OTHERS = false
--- Group membership is only a hint, not proof of a creator/staff badge.
-local AUTO_DETECT_VIDEO_STARS_GROUP = false
-local AUTO_DETECT_ROBLOX_OFFICIAL_GROUP = false
+-- Mirror native verification.
+local MIRROR_REAL_VERIFIED_FOR_OTHERS = true
+-- Group badges are membership hints only.
+local AUTO_DETECT_VIDEO_STARS_GROUP = true
+local AUTO_DETECT_ROBLOX_OFFICIAL_GROUP = true
 
 
 --^^ i couldn't get this to work so if somebody ever get hold of this script pls help me, you can search "PlayerImage" on Dex and find the correct location to put badge textures.
@@ -109,7 +135,97 @@ local AUTO_DETECT_ROBLOX_OFFICIAL_GROUP = false
 -- AVATAR_PRESETS: To make an avatar preset, join Catalog AVatar Creator and use remote spy to log remotes, load an avatar and find a specific remote that have a bunch of appearance descriptions, copy the code and just ask an AI to reformat the code to look like these below for you.
 -- ========== PRESETS ==========
 local AVATAR_PRESETS = {
-    CAC_Avatar = {["HatAccessory"]="17611043485",["MoodAnimation"]=0,["Face"]=0,["ProportionScale"]=0,["ClimbAnimation"]=619509955,["Shirt"]=4526951969,["FaceAccessory"]="14474077611,17536225311",["RightArmColor"]=Color3.fromRGB(248,248,248),["HairAccessory"]="18310540072",["RightArm"]=79712891959327,["Head"]=0,["FallAnimation"]=619511417,["TorsoColor"]=Color3.fromRGB(248,248,248),["DepthScale"]=1,["LeftArm"]=85238692471952,["HeightScale"]=1,["LeftLeg"]=108412038720643,["RightLegColor"]=Color3.fromRGB(248,248,248),["LeftLegColor"]=Color3.fromRGB(248,248,248),["WidthScale"]=1,["BodyTypeScale"]=0,["RunAnimation"]=619512153,["LeftArmColor"]=Color3.fromRGB(248,248,248),["Pants"]=15173496336,["StaticFacialAnimation"]=false,["RightLeg"]=73471950784562,["GraphicTShirt"]=9331793031,["AccessoryRefinements"]={["18310540072"]={["Position"]=Vector3.new(0,0.0579986572265625,0)},["17255867321"]={["Scale"]=Vector3.new(1.13,1.13,1.13),["Rotation"]=Vector3.new(4.89,0,0),["Position"]=Vector3.new(0,-0.22,0.11)}},["JumpAnimation"]=619511974,["FrontAccessory"]="",["Torso"]=48474356,["SwimAnimation"]=619512450,["BackAccessory"]="",["NeckAccessory"]="17255867321",["HeadColor"]=Color3.fromRGB(248,248,248),["IdleAnimation"]=619511648,["WalkAnimation"]=619512767,["HeadScale"]=1,["ShouldersAccessory"]="",["LayeredAccessories"]={},["WaistAccessory"]="7485988593"},
+    callie = {
+    ["AccessoryRefinements"] = {},
+    ["BackAccessory"] = "",
+    ["BodyTypeScale"] = 0,
+    ["ClimbAnimation"] = 0,
+    ["DepthScale"] = 0.92000001668930054,
+    ["Face"] = 0,
+    ["FaceAccessory"] = "12899750891,12899743563",
+    ["FallAnimation"] = 0,
+    ["FrontAccessory"] = "",
+    ["GraphicTShirt"] = 0,
+    ["HairAccessory"] = "16385019636,15057565443,14761647657",
+    ["HatAccessory"] = "16613435982",
+    ["Head"] = 15093053680,
+    ["HeadColor"] = Color3.fromRGB(0, 218, 220),
+    ["HeadScale"] = 1,
+    ["HeightScale"] = 1,
+    ["IdleAnimation"] = 0,
+    ["JumpAnimation"] = 0,
+    ["LayeredAccessories"] = {},
+    ["LeftArm"] = 0,
+    ["LeftArmColor"] = Color3.fromRGB(248, 248, 248),
+    ["LeftLeg"] = 0,
+    ["LeftLegColor"] = Color3.fromRGB(248, 248, 248),
+    ["MoodAnimation"] = 14618207727,
+    ["NeckAccessory"] = "110511589376384,17532050943",
+    ["Pants"] = 74816262786091,
+    ["ProportionScale"] = 0,
+    ["RightArm"] = 0,
+    ["RightArmColor"] = Color3.fromRGB(248, 248, 248),
+    ["RightLeg"] = 0,
+    ["RightLegColor"] = Color3.fromRGB(248, 248, 248),
+    ["RunAnimation"] = 0,
+    ["Shirt"] = 75297147783271,
+    ["ShouldersAccessory"] = "17192310806",
+    ["StaticFacialAnimation"] = false,
+    ["SwimAnimation"] = 0,
+    ["Torso"] = 48474356,
+    ["TorsoColor"] = Color3.fromRGB(248, 248, 248),
+    ["WaistAccessory"] = "133243909555440",
+    ["WalkAnimation"] = 0,
+    ["WidthScale"] = 0.85000002384185791,
+},
+    shy = {
+    ["AccessoryRefinements"] = {
+        ["115945884642261"] = {
+            ["Position"] = Vector3.new(0.0146484375, 0.23699951171875, -0.173828125),
+            ["Rotation"] = Vector3.new(-12.877001762390137, 0, 0),
+        },
+    },
+    ["BackAccessory"] = "",
+    ["BodyTypeScale"] = 0,
+    ["ClimbAnimation"] = 76379242030991,
+    ["DepthScale"] = 1,
+    ["Face"] = 0,
+    ["FaceAccessory"] = "15284805647",
+    ["FallAnimation"] = 91643613392362,
+    ["FrontAccessory"] = "14346037632",
+    ["GraphicTShirt"] = 0,
+    ["HairAccessory"] = "110169021882604",
+    ["HatAccessory"] = "115945884642261,18907046407",
+    ["Head"] = 93284605198888,
+    ["HeadColor"] = Color3.fromRGB(248, 248, 248),
+    ["HeadScale"] = 1,
+    ["HeightScale"] = 1,
+    ["IdleAnimation"] = 78450566495634,
+    ["JumpAnimation"] = 132282302902424,
+    ["LayeredAccessories"] = {},
+    ["LeftArm"] = 125306292717540,
+    ["LeftArmColor"] = Color3.fromRGB(248, 248, 248),
+    ["LeftLeg"] = 95986238338296,
+    ["LeftLegColor"] = Color3.fromRGB(248, 248, 248),
+    ["MoodAnimation"] = 14618207727,
+    ["NeckAccessory"] = "",
+    ["Pants"] = 9748157187,
+    ["ProportionScale"] = 0,
+    ["RightArm"] = 134304843829942,
+    ["RightArmColor"] = Color3.fromRGB(248, 248, 248),
+    ["RightLeg"] = 113197045216633,
+    ["RightLegColor"] = Color3.fromRGB(248, 248, 248),
+    ["RunAnimation"] = 128523585846861,
+    ["Shirt"] = 132396875352887,
+    ["ShouldersAccessory"] = "",
+    ["StaticFacialAnimation"] = false,
+    ["SwimAnimation"] = 76671095971322,
+    ["Torso"] = 104210528156519,
+    ["TorsoColor"] = Color3.fromRGB(17, 17, 17),
+    ["WaistAccessory"] = "18425052550",
+    ["WalkAnimation"] = 124731856511310,
+    ["WidthScale"] = 1,
+},
     Sh4rkle = {["HatAccessory"]="15130937205,89310278438015",["MoodAnimation"]=10647852134,["Face"]=0,["ProportionScale"]=0.5,["ClimbAnimation"]=0,["Shirt"]=122227289060476,["FaceAccessory"]="18755661953,93436334523577",["RightArmColor"]=Color3.fromRGB(205,143,106),["HairAccessory"]="13580731569,115651461024258,86697704334862,17332687862,82961371754797",["RightArm"]=0,["Head"]=14488197116,["FallAnimation"]=0,["TorsoColor"]=Color3.fromRGB(205,143,106),["DepthScale"]=0.85,["LeftArm"]=0,["HeightScale"]=0.9,["LeftLeg"]=0,["RightLegColor"]=Color3.fromRGB(205,143,106),["LeftLegColor"]=Color3.fromRGB(205,143,106),["WidthScale"]=0.7,["BodyTypeScale"]=0,["RunAnimation"]=0,["LeftArmColor"]=Color3.fromRGB(205,143,106),["Pants"]=85132175619863,["MakeupItems"]={},["StaticFacialAnimation"]=false,["RightLeg"]=0,["GraphicTShirt"]=0,["AccessoryRefinements"]={},["JumpAnimation"]=0,["WalkAnimation"]=0,["Torso"]=48474356,["SwimAnimation"]=0,["BackAccessory"]="",["NeckAccessory"]="",["HeadColor"]=Color3.fromRGB(205,143,106),["IdleAnimation"]=0,["FrontAccessory"]="",["HeadScale"]=0.95,["ShouldersAccessory"]="",["LayeredAccessories"]={},["WaistAccessory"]="127936022542178"},
     reimu = {["HatAccessory"]="112641415774147,125212675822009,86490835589304",["MoodAnimation"]=0,["Face"]=0,["ProportionScale"]=0,["ClimbAnimation"]=0,["Shirt"]=18981403307,["FaceAccessory"]="123908132457572,13263627763,16820830631",["RightArmColor"]=Color3.fromRGB(248,248,248),["HairAccessory"]="82278523219175",["RightArm"]=79712891959327,["Head"]=0,["FallAnimation"]=0,["TorsoColor"]=Color3.fromRGB(248,248,248),["DepthScale"]=1,["LeftArm"]=85238692471952,["HeightScale"]=1,["LeftLeg"]=108412038720643,["RightLegColor"]=Color3.fromRGB(248,248,248),["LeftLegColor"]=Color3.fromRGB(248,248,248),["WidthScale"]=1,["BodyTypeScale"]=0,["RunAnimation"]=0,["LeftArmColor"]=Color3.fromRGB(248,248,248),["Pants"]=14825545392,["MakeupItems"]={},["StaticFacialAnimation"]=false,["RightLeg"]=73471950784562,["GraphicTShirt"]=0,["AccessoryRefinements"]={["123908132457572"]={["Position"]=Vector3.new(0,-0.038,0)},["16820830631"]={["Position"]=Vector3.new(0,0.049,0)}},["JumpAnimation"]=0,["WalkAnimation"]=0,["Torso"]=48474356,["SwimAnimation"]=0,["BackAccessory"]="",["NeckAccessory"]="77895440821091",["HeadColor"]=Color3.fromRGB(248,248,248),["IdleAnimation"]=0,["FrontAccessory"]="",["HeadScale"]=1,["ShouldersAccessory"]="107811170784889,140584645828066,102455462492142,79563359216751",["LayeredAccessories"]={},["WaistAccessory"]="132465627842809,99218342605390"},
     don_tachyon = {["HatAccessory"]="",["MoodAnimation"]=10647852134,["Face"]=0,["ProportionScale"]=0.5,["ClimbAnimation"]=104741822987331,["Shirt"]=99874075549741,["FaceAccessory"]="124900743243806,138438969829415",["RightArmColor"]=Color3.fromRGB(255,229,213),["HairAccessory"]="107765335190311",["RightArm"]=0,["Head"]=14488197116,["FallAnimation"]=658831500,["TorsoColor"]=Color3.fromRGB(255,229,213),["DepthScale"]=0.9,["LeftArm"]=0,["HeightScale"]=0.95,["LeftLeg"]=0,["RightLegColor"]=Color3.fromRGB(255,229,213),["LeftLegColor"]=Color3.fromRGB(255,229,213),["WidthScale"]=0.75,["BodyTypeScale"]=0,["RunAnimation"]=0,["LeftArmColor"]=Color3.fromRGB(255,229,213),["Pants"]=128356678900185,["MakeupItems"]={},["StaticFacialAnimation"]=false,["RightLeg"]=0,["GraphicTShirt"]=0,["AccessoryRefinements"]={},["JumpAnimation"]=658832070,["WalkAnimation"]=0,["Torso"]=48474356,["SwimAnimation"]=128475661806875,["BackAccessory"]="94628588417130",["NeckAccessory"]="",["HeadColor"]=Color3.fromRGB(255,229,213),["IdleAnimation"]=18538150608,["FrontAccessory"]="120643177202605",["HeadScale"]=1,["ShouldersAccessory"]="",["LayeredAccessories"]={},["WaistAccessory"]="109642007614829"},
@@ -330,7 +446,7 @@ end
 -- ========== GLOBAL LIFECYCLE (prevents stacking across executions) ==========
 local STATE = getgenv().Ryu_Disguise
 
--- Wipe previous execution's hooks before this run creates new ones
+-- Disconnect previous hooks.
 if STATE.cleanup then
     pcall(STATE.cleanup)
     STATE.cleanup = nil
@@ -364,7 +480,7 @@ local DISGUISE_NAME = "DisguisedPlayer"
 local DISGUISE_DISPLAY = nil
 local DISGUISED_ACCOUNT_IS_VERIFIED = false
 if IN_SERVER_TARGET_PLAYER then
-    -- Player objects still work when UserService lookup fails.
+    -- Fall back to the in-server Player.
     DISGUISE_NAME = IN_SERVER_TARGET_PLAYER.Name
     DISGUISE_DISPLAY = IN_SERVER_TARGET_PLAYER.DisplayName
     local ok, verified = pcall(function() return IN_SERVER_TARGET_PLAYER.HasVerifiedBadge end)
@@ -378,7 +494,7 @@ pcall(function()
         DISGUISED_ACCOUNT_IS_VERIFIED = infos[1].HasVerifiedBadge == true
     end
 end)
--- Resolve the account handle separately from the display name.
+-- Resolve username.
 local okUsername, resolvedUsername = pcall(function()
     return Players:GetNameFromUserIdAsync(DISGUISE_USER_ID)
 end)
@@ -387,7 +503,7 @@ if okUsername and type(resolvedUsername) == "string" and resolvedUsername ~= "" 
 end
 DISGUISE_DISPLAY = DISGUISE_DISPLAY or DISGUISE_NAME
 
--- Preserve previous disguise data before overwriting (used for switching disguises mid-session)
+-- Save previous profile for switching.
 local PREVIOUS_DISGUISED = getgenv().Ryu_Disguise.Disguised
 
 getgenv().Ryu_Disguise.Disguised = {
@@ -399,12 +515,17 @@ getgenv().Ryu_Disguise.Disguised = {
 local DISGUISED = getgenv().Ryu_Disguise.Disguised
 
 
+local stopPlayerListWatcher, getPlayerListRoot, getOtherProfile, getRequestedBadge, normalizeBadgeList
+local dropdownParts, thumbnailUserId, replacePlayerList, watchPlayerList, restorePlayerListVisuals
+local otherProfileToken, dropdownTrace
+do
 -- Player list
 -- PlayerEntry_<UserId> always uses the real account ID.
 local playerListWatcher = nil
 local playerListConnections = {}
 local playerListRootConnections = {}
 local dropdownRowHooks = setmetatable({}, {__mode = "k"})
+local releasePlayerListRow
 local dropdownSelectedId, dropdownSelectedAt
 local playerListRootWatched = nil
 local playerListQueued = false
@@ -412,7 +533,7 @@ STATE.BadgePendingEntries = setmetatable({}, {__mode = "k"})
 STATE.BadgeLabelHooks = setmetatable({}, {__mode = "k"})
 STATE.PlayerListOriginalText = setmetatable({}, {__mode = "k"})
 
-local function stopPlayerListWatcher()
+function stopPlayerListWatcher()
     STATE.PlayerListToken = nil
     if STATE.PlayerListTask then pcall(task.cancel, STATE.PlayerListTask); STATE.PlayerListTask = nil end
     STATE.RefreshPlayerListRules = nil
@@ -424,8 +545,14 @@ local function stopPlayerListWatcher()
     end
     table.clear(playerListConnections)
     table.clear(playerListRootConnections)
-    for _, hooks in pairs(dropdownRowHooks) do
-        for _, conn in ipairs(hooks) do pcall(function() conn:Disconnect() end) end
+    if releasePlayerListRow then
+        for entry in pairs(dropdownRowHooks) do releasePlayerListRow(entry) end
+    end
+    for label, hooks in pairs(STATE.BadgeLabelHooks) do
+        for _, connection in ipairs(hooks) do
+            pcall(function() connection:Disconnect() end)
+        end
+        STATE.BadgeLabelHooks[label] = nil
     end
     dropdownRowHooks = setmetatable({}, {__mode = "k"})
     dropdownSelectedId, dropdownSelectedAt = nil, nil
@@ -437,7 +564,7 @@ local function stopPlayerListWatcher()
     end
 end
 
-local function getPlayerListRoot()
+function getPlayerListRoot()
     local ok, result = pcall(function()
         return CoreGui:FindFirstChild("PlayerList")
     end)
@@ -487,12 +614,15 @@ local function locateNameLabel(entry)
     local content = entry:FindFirstChild("PlayerEntryContentFrame") or entry
     local nameFrame = content:FindFirstChild("NameFrame", true)
     if not nameFrame then return nil, nil end
-    for _, descendant in ipairs(nameFrame:GetDescendants()) do
-        if descendant.Name == "PlayerName" and
-           (descendant:IsA("TextLabel") or descendant:IsA("TextButton")) then
-            entryPartsCache[entry] = {label=descendant, frame=nameFrame}
-            return descendant, nameFrame
-        end
+    local nameContainer = nameFrame:FindFirstChild("PlayerName")
+    local label = nameContainer and nameContainer:FindFirstChild("PlayerName")
+    if not label and nameContainer and
+        (nameContainer:IsA("TextLabel") or nameContainer:IsA("TextButton")) then
+        label = nameContainer
+    end
+    if label and (label:IsA("TextLabel") or label:IsA("TextButton")) then
+        entryPartsCache[entry] = {label=label, frame=nameFrame}
+        return label, nameFrame
     end
     for _, descendant in ipairs(nameFrame:GetDescendants()) do
         if descendant:IsA("TextLabel") and descendant.Text ~= "" then
@@ -503,7 +633,7 @@ local function locateNameLabel(entry)
     return nil, nameFrame
 end
 
--- Resolve username rules asynchronously.
+-- Resolve username rules.
 local BADGE_OVERRIDES_BY_ID = {}
 local NAME_OVERRIDES_BY_ID = {}
 -- display: rules apply to every match; use UserId for a single player.
@@ -521,7 +651,7 @@ local function getDisplayRuleForEntry(rules, userId, localRow)
     local shown
     if localRow then
         shown = DISGUISE_DISPLAY
-    else
+    elseif type(userId) == "number" and userId > 0 then
         local real = Players:GetPlayerByUserId(userId)
         if real and real ~= player then shown = real.DisplayName end
     end
@@ -540,6 +670,7 @@ local function installRule(targetTable, priorities, key, value, refresh)
         if refresh and STATE.PlayerListToken and STATE.RefreshPlayerListRules then
             task.defer(STATE.RefreshPlayerListRules)
         end
+        if refresh and STATE.RefreshChatRules then task.defer(STATE.RefreshChatRules) end
     end
     if type(key) == "number" then
         install(key)
@@ -579,6 +710,101 @@ for key, value in pairs(CUSTOM_PLAYER_DISPLAY_NAMES) do
     end
 end
 
+-- String = display name; table = profile.
+local otherProfileCache = setmetatable({}, {__mode = "k"})
+otherProfileToken = {}
+STATE.OtherProfileToken = otherProfileToken
+
+local function refreshOtherProfiles()
+    if STATE.OtherProfileToken ~= otherProfileToken then return end
+    if STATE.RefreshPlayerListRules then task.defer(STATE.RefreshPlayerListRules) end
+    if STATE.RefreshChatRules then task.defer(STATE.RefreshChatRules) end
+end
+
+function getOtherProfile(userId, localRow)
+    if localRow then return nil end
+    local rule = NAME_OVERRIDES_BY_ID[userId]
+    if not rule then
+        rule = getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, userId, localRow)
+    end
+    if type(rule) == "string" then return {displayName=rule} end
+    if type(rule) ~= "table" then return nil end
+
+    local fetched
+    if rule.target ~= nil then
+        local cache = otherProfileCache[rule]
+        if not cache then
+            cache = {pending=true}
+            otherProfileCache[rule] = cache
+            task.spawn(function()
+                local id, err = resolveAccountUserId(rule.target)
+                local name, display, verified, subscribed
+                if id then
+                    local online = Players:GetPlayerByUserId(id)
+                    if online then
+                        name, display = online.Name, online.DisplayName
+                        local okV, v = pcall(function() return online.HasVerifiedBadge end)
+                        if okV then verified = v == true end
+                        local okS, premium = pcall(function() return online.HasRobloxSubscription end)
+                        if okS then subscribed = premium == true end
+                    end
+                    if not (name and display) then
+                        pcall(function()
+                            local infos = game:GetService("UserService"):GetUserInfosByUserIdsAsync({id})
+                            if infos and infos[1] then
+                                name = name or infos[1].Username
+                                display = display or infos[1].DisplayName
+                                if verified == nil then verified = infos[1].HasVerifiedBadge == true end
+                            end
+                        end)
+                    end
+                    if not name then
+                        local ok, result = pcall(Players.GetNameFromUserIdAsync, Players, id)
+                        if ok then name = result end
+                    end
+                end
+                if STATE.OtherProfileToken ~= otherProfileToken then return end
+                cache.pending = false
+                if id and name then
+                    cache.profile = {
+                        username=name, displayName=display or name, avatarUserId=id,
+                        verified=verified, subscribed=subscribed,
+                    }
+                else
+                    cache.failed = true
+                    status("warning", "Other-player profile unavailable:", rule.target, err or "not found")
+                end
+                refreshOtherProfiles()
+            end)
+            return nil
+        end
+        if cache.pending or cache.failed then return nil end
+        fetched = cache.profile
+    end
+
+    local profile = {
+        displayName = rule.displayName or (fetched and fetched.displayName),
+        username = rule.username or (fetched and fetched.username),
+        avatarUserId = rule.avatarUserId or (fetched and fetched.avatarUserId),
+        verified = fetched and fetched.verified,
+        subscribed = fetched and fetched.subscribed,
+        chatName = rule.chatName,
+    }
+    if type(profile.displayName) ~= "string" or profile.displayName == "" then
+        profile.displayName = nil
+    end
+    if type(profile.username) ~= "string" or profile.username == "" then
+        profile.username = nil
+    end
+    if type(profile.chatName) ~= "string" or profile.chatName == "" then
+        profile.chatName = nil
+    end
+    if type(profile.avatarUserId) ~= "number" or profile.avatarUserId < 1 then
+        profile.avatarUserId = nil
+    end
+    return profile
+end
+
 local GROUP_MEMBERSHIP_HINTS = {}
 local GROUP_MEMBERSHIP_PENDING = {}
 local function getGroupMembershipHints(userId)
@@ -612,22 +838,43 @@ local function autoBadgeForPlayer(userId, localRow)
     local verified, subscribed = false, false
     if localRow then
         verified = DISGUISED_ACCOUNT_IS_VERIFIED
+        local target = Players:GetPlayerByUserId(DISGUISE_USER_ID)
+        if target then
+            local okS, active = pcall(function() return target.HasRobloxSubscription end)
+            subscribed = okS and active == true
+            if not okS then
+                local okM, membership = pcall(function() return target.MembershipType end)
+                subscribed = okM and membership == Enum.MembershipType.Premium
+            end
+        end
     else
-        local other = Players:GetPlayerByUserId(userId)
-        if not other then return nil end
-        local okV, v = pcall(function() return other.HasVerifiedBadge end)
-        verified = okV and v == true
-        local okS, s = pcall(function() return other.HasRobloxSubscription end)
-        subscribed = okS and s == true
-        if not okS then
-            local okM, membership = pcall(function() return other.MembershipType end)
-            subscribed = okM and membership == Enum.MembershipType.Premium
+        local profile = getOtherProfile(userId, false)
+        local rawRule = NAME_OVERRIDES_BY_ID[userId]
+            or getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, userId, false)
+        if not profile and type(rawRule) == "table" and rawRule.target ~= nil then
+            return nil -- Don't briefly show the source badge while the target loads.
+        end
+        if profile and profile.verified ~= nil then
+            verified, subscribed = profile.verified == true, profile.subscribed == true
+        else
+            local other = Players:GetPlayerByUserId(userId)
+            if not other then return nil end
+            local okV, v = pcall(function() return other.HasVerifiedBadge end)
+            verified = okV and v == true
+            local okS, s = pcall(function() return other.HasRobloxSubscription end)
+            subscribed = okS and s == true
+            if not okS then
+                local okM, membership = pcall(function() return other.MembershipType end)
+                subscribed = okM and membership == Enum.MembershipType.Premium
+            end
         end
     end
     local choices = {}
     if verified then choices[#choices+1] = "verified" end
     if subscribed then choices[#choices+1] = "subscription" end
-    local profileId = localRow and DISGUISE_USER_ID or userId
+    local profile = not localRow and getOtherProfile(userId, false) or nil
+    local profileId = localRow and DISGUISE_USER_ID
+        or (profile and profile.avatarUserId) or userId
     local hints = getGroupMembershipHints(profileId)
     if hints then
         if AUTO_DETECT_VIDEO_STARS_GROUP and hints.videoStarsCommunity then
@@ -641,7 +888,8 @@ local function autoBadgeForPlayer(userId, localRow)
     return {style="badges", badges=choices}
 end
 
-local function getRequestedBadge(entryId, localRow, isRevert)
+function getRequestedBadge(entryId, localRow, isRevert)
+    if not localRow and (type(entryId) ~= "number" or entryId <= 0) then return nil end
     local override = BADGE_OVERRIDES_BY_ID[entryId]
     if localRow and not override then
         override = BADGE_OVERRIDES_BY_ID[DISGUISE_USER_ID]
@@ -649,27 +897,43 @@ local function getRequestedBadge(entryId, localRow, isRevert)
     if not override then
         override = getDisplayRuleForEntry(BADGE_OVERRIDES_BY_DISPLAY, entryId, localRow)
     end
+
+    local chosen
     if override then
-        if override.style == "auto" then return autoBadgeForPlayer(entryId, localRow) end
-        return override
-    end
-    if localRow then
-        if isRevert then return SHOW_BADGE_ON_REVERT and {style="verified"} or nil end
-        if FORCE_VERIFIED or (MATCH_DISGUISED_ACCOUNT_BADGE and DISGUISED_ACCOUNT_IS_VERIFIED) then
-            return {style = "verified"}
+        if override.style == "auto" then
+            chosen = autoBadgeForPlayer(entryId, localRow)
+        else
+            chosen = override
         end
-    end
-    if MIRROR_REAL_VERIFIED_FOR_OTHERS then
+        return chosen -- Explicit rules, including none and auto, outrank forced badges.
+    elseif localRow then
+        if isRevert then
+            chosen = SHOW_BADGE_ON_REVERT and {style="verified"} or nil
+        elseif FORCE_VERIFIED or (MATCH_DISGUISED_ACCOUNT_BADGE and DISGUISED_ACCOUNT_IS_VERIFIED) then
+            chosen = {style="verified"}
+        end
+    elseif MIRROR_REAL_VERIFIED_FOR_OTHERS then
         local other = Players:GetPlayerByUserId(entryId)
         if other then
             local ok, verified = pcall(function() return other.HasVerifiedBadge end)
-            if ok and verified == true then return {style="verified"} end
+            if ok and verified == true then chosen = {style="verified"} end
         end
     end
-    return nil
+
+    if not localRow or isRevert then return chosen end
+    -- Select the left icon independently of verified.
+    local style = FORCE_DEVELOPER and "developer"
+        or FORCE_FRIEND and "friend"
+        or FORCE_DIAMOND and "diamond"
+        or FORCE_PREMIUM and "premium"
+        or FORCE_PLUS and "plus"
+    if not style then return chosen end
+    local badges = {style}
+    if chosen then badges[#badges+1] = chosen end
+    return {style="badges", badges=badges}
 end
 
-local function normalizeBadgeList(spec)
+function normalizeBadgeList(spec)
     if spec.style ~= "badges" then return {spec} end
     local badges = {}
     for _, item in ipairs(spec.badges or {}) do
@@ -679,6 +943,30 @@ local function normalizeBadgeList(spec)
         end
     end
     return badges
+end
+
+-- Verified stays beside the name; other badges use PlayerIcon.
+local function splitBadgeSpec(spec)
+    if not spec or spec.style == "none" then return nil, nil, nil end
+    local left, right, member = {}, {}, nil
+    for i, badge in ipairs(normalizeBadgeList(spec)) do
+        if i > 6 then break end
+        if badge.style == "verified" then
+            right[#right+1] = badge
+        elseif badge.style == "premium" or badge.style == "premium_legacy" or badge.style == "plus"
+            or badge.style == "subscription" or badge.style == "diamond"
+            or badge.style == "friend" or badge.style == "developer"
+            or badge.style == "place_developer" then
+            -- First native icon wins.
+            if member == nil then member = badge.style end
+        else
+            left[#left+1] = badge
+        end
+    end
+    local function group(items)
+        return #items > 0 and {style="badges", badges=items} or nil
+    end
+    return group(left), group(right), member
 end
 
 local function setBadgeVisual(holder, badgeSpec)
@@ -696,9 +984,7 @@ local function setBadgeVisual(holder, badgeSpec)
     holder:ClearAllChildren()
     local glyphs = {
         verified = utf8.char(0xE000),
-        premium = utf8.char(0xE001),
-        plus = utf8.char(0xE003),
-        subscription = utf8.char(0xE001),
+        -- Membership icons use PlayerIcon.
         star = "★",
         employee = "🛡",
         official_group = "◈",
@@ -706,6 +992,9 @@ local function setBadgeVisual(holder, badgeSpec)
     for i=1,maxBadges do
         local spec = badges[i]
         local style, value = spec.style or "emoji", spec.value
+        if style == "premium" or style == "plus" or style == "subscription" then
+            continue
+        end
         local visual
         if style == "image" then
             if type(value) ~= "string" or not
@@ -743,8 +1032,7 @@ local function setBadgeVisual(holder, badgeSpec)
     return #holder:GetChildren() > 0
 end
 
--- PlayerIcon still has geometry when its image is empty.
--- Keep the last offset while Roblox rebuilds the row.
+-- Cache native icon geometry during row rebuilds.
 local nativeBadgeCalibration = nil
 local nativeCalibrationRoot = nil
 local rowCache = setmetatable({}, {__mode = "v"})
@@ -824,29 +1112,144 @@ local function positionBadge(holder, nameLabel, nameFrame)
     holder.Position = UDim2.new(0, -BADGE_COLUMN_OFFSET, 0.5, BADGE_VERTICAL_OFFSET)
 end
 
+-- Native badge assets.
+local NATIVE_BADGE_ASSETS = {
+    premium = {glyph="premium"},
+    premium_legacy = {image="rbxasset://textures/ui/PlayerList/PremiumIcon.png"},
+    plus = {glyph="roblox-plus"},
+    subscription = {glyph="roblox-plus"},
+    diamond = {glyph="diamond"},
+    friend = {image="rbxasset://textures/ui/PlayerList/FriendIcon.png"},
+    developer = {image="rbxasset://textures/ui/PlayerList/developer.png"},
+    place_developer = {image="rbxasset://textures/ui/PlayerList/developer.png"},
+}
+local nativeMembershipOriginals = setmetatable({}, {__mode="k"})
+local nativeMembershipHooks = setmetatable({}, {__mode="k"})
+
+local function nativePlayerIcon(frame)
+    local icon = frame and (frame:FindFirstChild("PlayerIcon") or frame:FindFirstChild("PlayerImage"))
+    return icon and (icon:IsA("TextLabel") or icon:IsA("ImageLabel")) and icon or nil
+end
+
+local function restoreNativeIcon(icon)
+    local state = nativeMembershipOriginals[icon]
+    if not state then return end
+    nativeMembershipOriginals[icon] = nil
+    if state.overlay then state.overlay:Destroy() end
+    if not icon.Parent then return end
+    pcall(function()
+        icon.Visible = state.visible
+        if icon:IsA("ImageLabel") then icon.ImageTransparency = state.transparency
+        else icon.TextTransparency = state.transparency end
+    end)
+end
+
+local function applyNativeMembershipIcon(nameFrame, membership)
+    local icon = nativePlayerIcon(nameFrame)
+    if not icon then return false end
+    local asset = membership and NATIVE_BADGE_ASSETS[membership]
+    local hide = membership == "none"
+    if not asset and not hide then
+        restoreNativeIcon(icon)
+        return false
+    end
+    local state = nativeMembershipOriginals[icon]
+    if state and state.style == membership
+        and (hide or (state.overlay and state.overlay.Parent == icon)) then
+        if icon:IsA("ImageLabel") then
+            if icon.ImageTransparency ~= 1 then icon.ImageTransparency = 1 end
+        elseif icon.TextTransparency ~= 1 then icon.TextTransparency = 1 end
+        if not hide and not icon.Visible then icon.Visible = true end
+        return not hide
+    end
+    if state then restoreNativeIcon(icon) end
+
+    local visual
+    if not hide then
+        visual = Instance.new(asset.glyph and "TextLabel" or "ImageLabel")
+        visual.Name = "RyuNativeMembership"
+        visual.AnchorPoint = Vector2.new(0, 0)
+        visual.Position = UDim2.fromScale(0, 0)
+        visual.Size = UDim2.fromScale(1, 1)
+        visual.BackgroundTransparency = 1
+        visual.BorderSizePixel = 0
+        visual.ZIndex = icon.ZIndex + 1
+        local color = icon:IsA("TextLabel") and icon.TextColor3
+            or Color3.fromRGB(213, 215, 221)
+        if asset.glyph then
+            visual.FontFace = Font.new("rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json",
+                Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+            visual.Text = asset.glyph
+            visual.TextSize = icon:IsA("TextLabel") and icon.TextSize or 16
+            visual.TextScaled = false
+            visual.TextColor3 = color
+            visual.TextXAlignment = Enum.TextXAlignment.Center
+            visual.TextYAlignment = Enum.TextYAlignment.Center
+        else
+            visual.Image = asset.image
+            visual.ImageColor3 = color
+            visual.ScaleType = Enum.ScaleType.Fit
+        end
+    end
+    local originalTransparency = icon:IsA("ImageLabel") and icon.ImageTransparency
+        or icon.TextTransparency
+    nativeMembershipOriginals[icon] = {
+        visible=icon.Visible, transparency=originalTransparency, overlay=visual, style=membership,
+    }
+    local ok = pcall(function()
+        if icon:IsA("ImageLabel") then icon.ImageTransparency = 1
+        else icon.TextTransparency = 1 end
+        if visual then
+            icon.Visible = true
+            visual.Parent = icon
+        end
+    end)
+    if not ok then
+        restoreNativeIcon(icon)
+        return false
+    end
+    return visual ~= nil and visual.Parent == icon
+end
+
+local function positionVerifiedBadge(holder, label)
+    local size = label.AbsoluteSize
+    if size.X < 1 or size.Y < 1 then return end
+    local width = math.min(label.TextBounds.X, size.X)
+    local start = 0
+    if label.TextXAlignment == Enum.TextXAlignment.Center then
+        start = (size.X - width) * 0.5
+    elseif label.TextXAlignment == Enum.TextXAlignment.Right then
+        start = size.X - width
+    end
+    holder.AnchorPoint = Vector2.new(0, 0)
+    holder.Position = UDim2.fromOffset(
+        math.floor(start + width + 0.5),
+        math.floor((size.Y - holder.Size.Y.Offset) * 0.5 + 0.5)
+    )
+end
+
 local function replacePlayerListEntry(entry, oldName, newName, oldDisplay, newDisplay, oldId, newId, isRevert)
     local entryId = entryIdFromName(entry)
     if not entryId then return end
     local localRow = isLocalPlayerEntry(entryId, oldId, newId)
-    local otherNameOverride = NAME_OVERRIDES_BY_ID[entryId]
-    if not otherNameOverride then
-        otherNameOverride = getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, entryId, localRow)
-    end
+    local otherProfile = getOtherProfile(entryId, localRow)
+    local otherNameOverride = otherProfile and otherProfile.displayName
     local badgeSpec = getRequestedBadge(entryId, localRow, isRevert)
-    if not localRow and not otherNameOverride and not badgeSpec then return end
-
     local label, nameFrame = locateNameLabel(entry)
     if not label or not nameFrame then return end
+    if not localRow and not otherNameOverride and not badgeSpec then
+        local icon = nativePlayerIcon(nameFrame)
+        if icon then restoreNativeIcon(icon) end
+        return
+    end
 
     local oldText = label.Text
     local newText = oldText
     if otherNameOverride and not localRow and not isRevert then
         newText = tostring(otherNameOverride)
-    elseif localRow and oldName and newName then
-        if oldText == oldDisplay or oldText == oldName
-            or oldText == newDisplay or oldText == newName then
-            newText = isRevert and (oldDisplay or oldName) or (newDisplay or newName)
-        end
+    elseif localRow then
+        newText = isRevert and (STATE.PlayerListOriginalText[label] or ORIG.DisplayName or ORIG.Name)
+            or (newDisplay or newName or oldText)
     end
     if newText ~= oldText then
         if STATE.PlayerListOriginalText[label] == nil then
@@ -855,45 +1258,72 @@ local function replacePlayerListEntry(entry, oldName, newName, oldDisplay, newDi
         pcall(function() label.Text = newText end)
     end
 
-    -- Old NameFrame overlays displaced the text through UIListLayout.
-    local legacyHolder = nameFrame:FindFirstChild("RyuLocalBadge")
-    if legacyHolder then legacyHolder:Destroy() end
-
-    local holder = label:FindFirstChild("RyuLocalBadge")
-    if badgeSpec and badgeSpec.style ~= "none" then
-        if holder and not holder:IsA("Frame") then holder:Destroy() holder = nil end
-        if not holder then
-            holder = Instance.new("Frame")
-            holder.Name = "RyuLocalBadge"
-            holder.BackgroundTransparency = 1
-            holder.BorderSizePixel = 0
-            holder.Size = UDim2.fromOffset(19, 17)
-            holder.ZIndex = math.max(10, label.ZIndex + 1)
-            holder.Active = false
-            holder.Parent = label
-        end
-        if setBadgeVisual(holder, badgeSpec) then
-            positionBadge(holder, label, nameFrame)
-        else
-            holder:Destroy()
-            holder = nil
-        end
-    elseif holder then
-        holder:Destroy()
-        holder = nil
+    -- Remove legacy overlays.
+    for _, oldHolderName in ipairs({"RyuLocalBadge", "RyuVerifiedBadge"}) do
+        local legacyHolder = nameFrame:FindFirstChild(oldHolderName)
+        if legacyHolder then legacyHolder:Destroy() end
     end
 
+    local leftSpec, verifiedSpec, membership = splitBadgeSpec(badgeSpec)
+    local explicit = BADGE_OVERRIDES_BY_ID[entryId]
+        or (localRow and BADGE_OVERRIDES_BY_ID[DISGUISE_USER_ID])
+        or getDisplayRuleForEntry(BADGE_OVERRIDES_BY_DISPLAY, entryId, localRow)
+    if not localRow and (type(explicit) ~= "table" or explicit.style == "auto") then
+        membership = nil
+    end
+    if type(explicit) == "table" and explicit.style == "none" then
+        membership = "none"
+    elseif type(explicit) == "table" and explicit.style ~= "auto" and leftSpec and not membership then
+        membership = "none" -- Do not draw a manual icon over a native icon.
+    end
+    local nativeMembershipShown = applyNativeMembershipIcon(nameFrame, membership)
+    local function renderHolder(name, spec, position)
+        local holder = label:FindFirstChild(name)
+        if spec then
+            if holder and not holder:IsA("Frame") then holder:Destroy() holder = nil end
+            if not holder then
+                holder = Instance.new("Frame")
+                holder.Name = name
+                holder.BackgroundTransparency = 1
+                holder.BorderSizePixel = 0
+                holder.Size = UDim2.fromOffset(19, 17)
+                holder.ZIndex = math.max(10, label.ZIndex + 1)
+                holder.Active = false
+                holder.Parent = label
+            end
+            if setBadgeVisual(holder, spec) then
+                position(holder)
+            else
+                holder:Destroy()
+            end
+        elseif holder then
+            holder:Destroy()
+        end
+    end
+
+    renderHolder("RyuLocalBadge", leftSpec, function(holder)
+        positionBadge(holder, label, nameFrame)
+        if nativeMembershipShown then
+            -- Shift extra badges left.
+            local icon = nativePlayerIcon(nameFrame)
+            local shift = icon and icon.AbsoluteSize.X or holder.Size.Y.Offset
+            holder.Position = holder.Position - UDim2.fromOffset(shift, 0)
+        end
+    end)
+    renderHolder("RyuVerifiedBadge", verifiedSpec, function(holder)
+        positionVerifiedBadge(holder, label)
+    end)
 
 end
 
--- The dropdown is shared. Its active row is identified by PlayerEntry_<UserId>.
+-- Track the selected player card.
 local dropdownHooks = setmetatable({}, {__mode = "k"})
 local dropdownOriginals = setmetatable({}, {__mode = "k"})
 local dropdownCached
 local dropdownBusy = false
 local updateLocalDropdown
 
-local function dropdownParts(list)
+function dropdownParts(list)
     local dropdown = dropdownCached and dropdownCached.dropdown
     if not (dropdown and dropdown.Parent and dropdown:IsDescendantOf(list)) then
         local body = list
@@ -917,7 +1347,7 @@ local function dropdownParts(list)
     if name and not (name:IsA("TextLabel") or name:IsA("TextButton")) then name = nil end
     if avatar and not (avatar:IsA("ImageLabel") or avatar:IsA("ImageButton")) then avatar = nil end
     if not (display or name or avatar) then return nil end
-    -- Re-resolve the three fields every time: Roblox replaces them independently.
+    -- Resolve recycled card fields.
     dropdownCached = {dropdown=dropdown, display=display, name=name, avatar=avatar}
     return dropdownCached
 end
@@ -926,7 +1356,7 @@ local function dropdownPlain(value)
     return tostring(value or ""):gsub("<[^>]*>", ""):match("^%s*(.-)%s*$")
 end
 
-local function thumbnailUserId(image)
+function thumbnailUserId(image)
     if type(image) ~= "string" then return nil end
     return tonumber(image:match("[?&]id=(%d+)"))
 end
@@ -942,17 +1372,74 @@ local function setDropdownValue(obj, property, replacement)
     obj[property] = replacement
 end
 
-local function observeDropdownRow(entry)
-    if not UPDATE_PLAYER_CARD or dropdownRowHooks[entry] then return end
-    local id = entryIdFromName(entry)
-    if not id or not entry:IsA("GuiObject") then return end
+local function restoreDropdownOnSelectionChange()
+    dropdownBusy = true
+    if dropdownCached and dropdownCached.display then
+        local oldBadge = dropdownCached.display:FindFirstChild("RyuVerifiedBadge")
+        if oldBadge then oldBadge:Destroy() end
+    end
+    for obj, original in pairs(dropdownOriginals) do
+        pcall(function()
+            if obj.Parent and obj[original.property] == original.applied then
+                obj[original.property] = original.value
+            end
+        end)
+    end
+    dropdownOriginals = setmetatable({}, {__mode = "k"})
+    dropdownBusy = false
+end
 
-    local hooks = {}
-    local attached = setmetatable({}, {__mode = "k"})
+-- Disconnect recycled rows.
+releasePlayerListRow = function(entry)
+    local hooks = dropdownRowHooks[entry]
+    if hooks then
+        for _, connection in ipairs(hooks) do
+            pcall(function() connection:Disconnect() end)
+        end
+        dropdownRowHooks[entry] = nil
+    end
+    local cached = entryPartsCache[entry]
+    local label, frame
+    if cached then label, frame = cached.label, cached.frame end
+    if not label then label, frame = locateNameLabel(entry) end
+    if label then
+        local labelHooks = STATE.BadgeLabelHooks[label]
+        if labelHooks then
+            for _, connection in ipairs(labelHooks) do
+                pcall(function() connection:Disconnect() end)
+            end
+            STATE.BadgeLabelHooks[label] = nil
+        end
+        STATE.PlayerListOriginalText[label] = nil
+    end
+    if frame then
+        local icon = nativePlayerIcon(frame)
+        if icon then
+            local iconHooks = nativeMembershipHooks[icon]
+            if iconHooks then
+                for _, connection in ipairs(iconHooks) do
+                    pcall(function() connection:Disconnect() end)
+                end
+                nativeMembershipHooks[icon] = nil
+            end
+            restoreNativeIcon(icon)
+        end
+    end
+    entryPartsCache[entry] = nil
+end
+
+local function observeDropdownRow(entry)
+    if dropdownRowHooks[entry] then return end
+    local id = entryIdFromName(entry)
+    if not id then return end
+    local button = entry:FindFirstChild("PlayerEntryContentFrame")
+    if not button or not button:IsA("GuiButton") then return end
+
     local function selectRow()
         if not STATE.PlayerListToken then return end
         if dropdownSelectedId == id and dropdownSelectedAt
             and os.clock() - dropdownSelectedAt < 0.04 then return end
+        if dropdownSelectedId ~= id then restoreDropdownOnSelectionChange() end
         dropdownSelectedId, dropdownSelectedAt = id, os.clock()
         task.defer(function()
             if STATE.PlayerListToken and playerListRootWatched and updateLocalDropdown then
@@ -960,35 +1447,18 @@ local function observeDropdownRow(entry)
             end
         end)
     end
-    local function hookClick(obj)
-        if not obj:IsA("GuiObject") or attached[obj] then return end
-        attached[obj] = true
-        hooks[#hooks+1] = obj.InputBegan:Connect(function(input)
-            if input.UserInputType == Enum.UserInputType.MouseButton1
-                or input.UserInputType == Enum.UserInputType.Touch then
-                selectRow()
-            end
-        end)
-        if obj:IsA("GuiButton") then
-            hooks[#hooks+1] = obj.Activated:Connect(selectRow)
-        end
-    end
-
-    hookClick(entry)
-    for _, obj in ipairs(entry:GetDescendants()) do hookClick(obj) end
-    hooks[#hooks+1] = entry.DescendantAdded:Connect(hookClick)
-    dropdownRowHooks[entry] = hooks
+    dropdownRowHooks[entry] = {button.Activated:Connect(selectRow)}
 end
 
-local dropdownTrace = {attempts=0, last=nil, history={}}
+dropdownTrace = {attempts=0, last=nil, history={}}
 STATE.DropdownTrace = dropdownTrace
 
 updateLocalDropdown = function(list)
-    if not UPDATE_PLAYER_CARD or dropdownBusy then return end
+    if dropdownBusy then return end
     local card = dropdownParts(list)
     if not card then return end
 
-    -- A targeted fallback for native code resetting an existing field.
+    -- Handle native field resets.
     for _, item in ipairs({
         {card.display, "Text"}, {card.name, "Text"}, {card.avatar, "Image"},
         {card.dropdown, "Visible"},
@@ -1006,36 +1476,50 @@ updateLocalDropdown = function(list)
     end
 
     local username = card.name and dropdownPlain(card.name.Text) or ""
-    local display = card.display and dropdownPlain(card.display.Text) or ""
     local usernameNoAt = username:gsub("^@", "")
     local sourceId = card.avatar and thumbnailUserId(card.avatar.Image) or nil
-    local selectedLocal = dropdownSelectedId == ORIG.UserId
-    local lastImage = card.avatar and dropdownOriginals[card.avatar]
-    local appliedHere = lastImage and lastImage.applied == card.avatar.Image
-        and sourceId == DISGUISE_USER_ID
+    local savedAvatar = card.avatar and dropdownOriginals[card.avatar]
+    local imageWasApplied = savedAvatar and savedAvatar.applied == card.avatar.Image
+    local restoredSourceId = imageWasApplied and thumbnailUserId(savedAvatar.value) or nil
+    local savedHandle = card.name and dropdownOriginals[card.name]
+    local restoredHandle = savedHandle and savedHandle.applied == card.name.Text
+        and dropdownPlain(savedHandle.value):gsub("^@", "") or nil
 
-    -- The dropdown can still contain the previous player's header after a click.
-    local originalNameShown = usernameNoAt ~= ""
-        and usernameNoAt:lower() == ORIG.Name:lower()
-    local originalDisplayShown = display ~= ""
-        and display:lower() == ORIG.DisplayName:lower()
-    local lastName = card.name and dropdownOriginals[card.name]
-    local previouslyDisguised = appliedHere
-        or (lastName and lastName.applied == card.name.Text
-            and usernameNoAt:lower() == DISGUISE_NAME:lower())
-    local owns = selectedLocal and (
-        sourceId == ORIG.UserId or originalNameShown
-        or originalDisplayShown or previouslyDisguised
-    )
+    -- Check the actual card owner.
+    local cardOwnerId = restoredSourceId or sourceId
+    local selectedId = dropdownSelectedId
+    if not cardOwnerId and selectedId then
+        local selected = Players:GetPlayerByUserId(selectedId)
+        if (selected and usernameNoAt:lower() == selected.Name:lower())
+            or (selectedId == ORIG.UserId and
+                (usernameNoAt:lower() == ORIG.Name:lower()
+                    or usernameNoAt:lower() == DISGUISE_NAME:lower())) then
+            cardOwnerId = selectedId
+        end
+    end
+    if cardOwnerId == DISGUISE_USER_ID and selectedId == ORIG.UserId
+        and (restoredSourceId == ORIG.UserId
+            or (restoredHandle and restoredHandle:lower() == ORIG.Name:lower())
+            or usernameNoAt:lower() == ORIG.Name:lower()) then
+        cardOwnerId = ORIG.UserId
+    end
+
+    local owns = cardOwnerId == ORIG.UserId
+    local selectedPlayer = cardOwnerId and cardOwnerId ~= ORIG.UserId
+        and Players:GetPlayerByUserId(cardOwnerId) or nil
+    local selectedProfile = selectedPlayer and getOtherProfile(cardOwnerId, false) or nil
+    local otherBadgeSpec = selectedPlayer and getRequestedBadge(cardOwnerId, false, false) or nil
+    local otherOwns = not owns and selectedPlayer ~= nil
+        and (selectedProfile ~= nil or otherBadgeSpec ~= nil)
 
     local snapshot = {
         name=card.name and card.name.Text or nil,
         display=card.display and card.display.Text or nil,
         image=card.avatar and card.avatar.Image or nil,
-        imageId=sourceId, matched=owns,
+        imageId=sourceId, matched=owns or otherOwns,
         selected=dropdownSelectedId,
-        reason=not selectedLocal and "not clicked local row"
-            or owns and "local card" or "waiting for local card content",
+        reason=owns and "local card" or otherOwns and "other-player card"
+            or "waiting for clicked card content",
     }
     dropdownTrace.attempts += 1
     if not dropdownTrace.last or dropdownTrace.last.name ~= snapshot.name
@@ -1047,7 +1531,18 @@ updateLocalDropdown = function(list)
         if #dropdownTrace.history > 24 then table.remove(dropdownTrace.history, 1) end
     end
     dropdownTrace.last = snapshot
-    if not owns then return end
+    if not owns and not otherOwns then
+        if card.display then
+            local holder = card.display:FindFirstChild("RyuVerifiedBadge")
+            if holder then holder:Destroy() end
+            local previous = dropdownOriginals[card.display]
+            if previous and previous.applied == card.display.Text then
+                pcall(function() card.display.Text = previous.value end)
+                dropdownOriginals[card.display] = nil
+            end
+        end
+        return
+    end
 
     dropdownBusy = true
     local errors = {}
@@ -1056,16 +1551,39 @@ updateLocalDropdown = function(list)
         local ok, err = pcall(setDropdownValue, obj, property, value)
         if not ok then errors[#errors+1] = tostring(err) end
     end
-    apply(card.display, "Text", DISGUISE_DISPLAY)
-    apply(card.name, "Text", "@" .. DISGUISE_NAME)
-    if card.avatar then
+    local displayName = owns and DISGUISE_DISPLAY or (selectedProfile and selectedProfile.displayName)
+    local usernameValue = owns and DISGUISE_NAME or (selectedProfile and selectedProfile.username)
+    local pictureId = owns and DISGUISE_USER_ID or (selectedProfile and selectedProfile.avatarUserId)
+    if usernameValue then apply(card.name, "Text", "@" .. usernameValue) end
+    local cardId = owns and ORIG.UserId or (selectedPlayer and selectedPlayer.UserId)
+    local cardBadges = owns and getRequestedBadge(ORIG.UserId, true, false) or otherBadgeSpec
+    if not owns and selectedProfile and selectedProfile.verified ~= nil
+        and not BADGE_OVERRIDES_BY_ID[cardId]
+        and not getDisplayRuleForEntry(BADGE_OVERRIDES_BY_DISPLAY, cardId, false) then
+        cardBadges = selectedProfile.verified and {style="verified"} or nil
+    end
+    local _, verified = splitBadgeSpec(cardBadges)
+    if card.display then
+        -- Inline verified badge.
+        local holder = card.display:FindFirstChild("RyuVerifiedBadge")
+        if holder then holder:Destroy() end
+        local original = dropdownOriginals[card.display]
+        local displayed = displayName or (original and card.display.Text == original.applied
+            and original.value) or card.display.Text
+        local glyph = utf8.char(0xE000)
+        if displayed:sub(-#glyph) == glyph then
+            displayed = displayed:sub(1, -#glyph - 1)
+        end
+        apply(card.display, "Text", displayed .. (verified and glyph or ""))
+    end
+    if card.avatar and pictureId then
         local image = card.avatar.Image
         local changed, n = image:gsub("([?&]id=)%d+", function(idPrefix)
-            return idPrefix .. tostring(DISGUISE_USER_ID)
+            return idPrefix .. tostring(pictureId)
         end, 1)
         if n == 0 then
             changed = string.format(
-                "rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", DISGUISE_USER_ID)
+                "rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", pictureId)
         end
         apply(card.avatar, "Image", changed)
     end
@@ -1076,9 +1594,16 @@ updateLocalDropdown = function(list)
     end
 end
 
-local function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId, newId, isRevert)
+function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId, newId, isRevert)
     local list = getPlayerListRoot()
     if not list then return end
+    for obj, connection in pairs(dropdownHooks) do
+        if not obj:IsDescendantOf(list) then
+            pcall(function() connection:Disconnect() end)
+            dropdownHooks[obj] = nil
+            dropdownOriginals[obj] = nil
+        end
+    end
     if rowCacheRoot ~= list then
         rowCacheRoot = list
         rowCache = setmetatable({}, {__mode = "v"})
@@ -1095,6 +1620,28 @@ local function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId
         if entry and entry.Parent and entry:IsDescendantOf(list) then
             entries[#entries+1] = entry
             observeDropdownRow(entry)
+            local _, frame = locateNameLabel(entry)
+            local icon = nativePlayerIcon(frame)
+            local id = entryIdFromName(entry)
+            local needsIconWatch = id == ORIG.UserId or BADGE_OVERRIDES_BY_ID[id]
+                or getDisplayRuleForEntry(BADGE_OVERRIDES_BY_DISPLAY, id, false)
+            if needsIconWatch and icon and not nativeMembershipHooks[icon] then
+                local hooks = {}
+                local function refreshIcon()
+                    if STATE.RefreshPlayerListRules then
+                        task.defer(STATE.RefreshPlayerListRules)
+                    end
+                end
+                local properties = icon:IsA("TextLabel")
+                    and {"Text", "FontFace", "TextColor3", "Visible"}
+                    or {"Image", "ImageColor3", "Visible"}
+                for _, prop in ipairs(properties) do
+                    hooks[#hooks+1] = icon:GetPropertyChangedSignal(prop):Connect(function()
+                        if not nativeMembershipOriginals[icon] then refreshIcon() end
+                    end)
+                end
+                nativeMembershipHooks[icon] = hooks
+            end
         else
             rowCache[id] = nil
         end
@@ -1108,7 +1655,8 @@ local function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId
             or getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, id, false)
             or BADGE_OVERRIDES_BY_ID[id]
             or getDisplayRuleForEntry(BADGE_OVERRIDES_BY_DISPLAY, id, false)
-        local label, frame = watched and locateNameLabel(entry)
+        local label, frame
+        if watched then label, frame = locateNameLabel(entry) end
         if label and not STATE.BadgeLabelHooks[label] then
             local busy = false
             local function redo()
@@ -1120,13 +1668,12 @@ local function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId
             end
             local hooks = {
                 label:GetPropertyChangedSignal("Text"):Connect(redo),
+                label:GetPropertyChangedSignal("TextBounds"):Connect(redo),
                 label:GetPropertyChangedSignal("AbsoluteSize"):Connect(redo),
-                label:GetPropertyChangedSignal("AbsolutePosition"):Connect(redo),
             }
             local slot = frame:FindFirstChild("PlayerIcon") or frame:FindFirstChild("PlayerImage")
             if slot and slot:IsA("GuiObject") then
                 hooks[#hooks+1] = slot:GetPropertyChangedSignal("AbsoluteSize"):Connect(redo)
-                hooks[#hooks+1] = slot:GetPropertyChangedSignal("AbsolutePosition"):Connect(redo)
             end
             STATE.BadgeLabelHooks[label] = hooks
         end
@@ -1134,7 +1681,7 @@ local function replacePlayerList(oldName, newName, oldDisplay, newDisplay, oldId
     updateLocalDropdown(list)
 end
 
-local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, newId)
+function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, newId)
     stopPlayerListWatcher()
     local token = {}
     STATE.PlayerListToken = token
@@ -1146,7 +1693,6 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
             status("warning", "Player list unavailable:", err)
         end
     end
-    STATE.RefreshPlayerListRules = refresh
     local function queueRefresh()
         if STATE.PlayerListToken ~= token or playerListQueued then return end
         playerListQueued = true
@@ -1155,16 +1701,19 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
             if STATE.PlayerListToken == token then refresh() end
         end)
     end
+    STATE.RefreshPlayerListRules = queueRefresh
     local function attach(root)
         if STATE.PlayerListToken ~= token or not root or playerListRootWatched == root then return end
         for _, conn in ipairs(playerListRootConnections) do
             pcall(function() conn:Disconnect() end)
         end
         table.clear(playerListRootConnections)
-        for _, hooks in pairs(dropdownRowHooks) do
-            for _, conn in ipairs(hooks) do pcall(function() conn:Disconnect() end) end
-        end
+        for entry in pairs(dropdownRowHooks) do releasePlayerListRow(entry) end
         dropdownRowHooks = setmetatable({}, {__mode = "k"})
+        for obj, connection in pairs(dropdownHooks) do
+            pcall(function() connection:Disconnect() end)
+        end
+        dropdownHooks = setmetatable({}, {__mode = "k"})
         playerListRootWatched = root
         dropdownCached = nil
         dropdownSelectedId, dropdownSelectedAt = nil, nil
@@ -1177,8 +1726,11 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
                 or desc.Name == "AvatarImage" or desc.Name == "PlayerName" then
                 dropdownCached = nil
             end
-            if id or desc.Name == "PlayerName" or desc.Name == "NameFrame"
+            if desc.Name:match("^TeamList_") then rowCacheRoot = nil end
+            if id or desc.Name:match("^TeamList_")
+                or desc.Name == "PlayerName" or desc.Name == "NameFrame"
                 or desc.Name == "PlayerIcon" or desc.Name == "PlayerImage"
+                or desc.Name == "PlayerEntryContentFrame"
                 or desc.Name == "PlayerDropDown" or desc.Name == "PlayerHeader"
                 or desc.Name == "TextContainerFrame" or desc.Name == "DisplayName"
                 or desc.Name == "AvatarImage" then
@@ -1187,12 +1739,39 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
         end))
         table.insert(playerListRootConnections, root.DescendantRemoving:Connect(function(desc)
             local id = entryIdFromName(desc)
-            if id and rowCache[id] == desc then rowCache[id] = nil end
+            if id then
+                releasePlayerListRow(desc)
+                if rowCache[id] == desc then rowCache[id] = nil end
+            elseif desc.Name == "PlayerEntryContentFrame" then
+                local entry = desc.Parent
+                if entry and entryIdFromName(entry) then
+                    releasePlayerListRow(entry)
+                    queueRefresh()
+                end
+            end
+            local badgeHooks = STATE.BadgeLabelHooks[desc]
+            if badgeHooks then
+                for _, connection in ipairs(badgeHooks) do
+                    pcall(function() connection:Disconnect() end)
+                end
+                STATE.BadgeLabelHooks[desc] = nil
+                STATE.PlayerListOriginalText[desc] = nil
+            end
+            local iconHooks = nativeMembershipHooks[desc]
+            if iconHooks then
+                for _, connection in ipairs(iconHooks) do
+                    pcall(function() connection:Disconnect() end)
+                end
+                nativeMembershipHooks[desc] = nil
+                restoreNativeIcon(desc)
+            end
             if desc == (dropdownCached and dropdownCached.name)
                 or desc == (dropdownCached and dropdownCached.display)
                 or desc == (dropdownCached and dropdownCached.avatar)
                 or desc.Name == "PlayerDropDown" then dropdownCached = nil end
-            if id or desc.Name == "PlayerDropDown" then queueRefresh() end
+            if desc.Name:match("^TeamList_") then rowCacheRoot = nil end
+            if id or desc.Name:match("^TeamList_")
+                or desc.Name == "PlayerDropDown" then queueRefresh() end
         end))
         queueRefresh()
     end
@@ -1201,6 +1780,24 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
     end))
     table.insert(playerListConnections, CoreGui.ChildRemoved:Connect(function(child)
         if child == playerListRootWatched then
+            for entry in pairs(dropdownRowHooks) do releasePlayerListRow(entry) end
+            for label, hooks in pairs(STATE.BadgeLabelHooks) do
+                for _, connection in ipairs(hooks) do
+                    pcall(function() connection:Disconnect() end)
+                end
+                STATE.BadgeLabelHooks[label] = nil
+            end
+            for icon, hooks in pairs(nativeMembershipHooks) do
+                for _, connection in ipairs(hooks) do
+                    pcall(function() connection:Disconnect() end)
+                end
+                nativeMembershipHooks[icon] = nil
+                restoreNativeIcon(icon)
+            end
+            for _, connection in ipairs(playerListRootConnections) do
+                pcall(function() connection:Disconnect() end)
+            end
+            table.clear(playerListRootConnections)
             playerListRootWatched = nil
             dropdownCached = nil
             dropdownSelectedId, dropdownSelectedAt = nil, nil
@@ -1210,29 +1807,39 @@ local function watchPlayerList(oldName, newName, oldDisplay, newDisplay, oldId, 
     local root = getPlayerListRoot()
     if root then attach(root) end
     refresh()
-    -- Only the three dropdown fields are checked; no CoreGui tree scan.
+    -- Refresh card fields.
     local cardClock = 0
     table.insert(playerListConnections, game:GetService("RunService").Heartbeat:Connect(function(dt)
-        if STATE.PlayerListToken ~= token or not UPDATE_PLAYER_CARD then return end
+        if STATE.PlayerListToken ~= token then return end
         cardClock += dt
-        if cardClock < 0.075 then return end
+        if cardClock < 0.4 then return end
         cardClock = 0
         if playerListRootWatched and dropdownSelectedId then
             updateLocalDropdown(playerListRootWatched)
         end
     end))
-    -- Catches CoreGui changes missed by descendant events.
+    -- Fallback refresh.
     STATE.PlayerListTask = task.spawn(function()
         while STATE.PlayerListToken == token do
             task.wait(8)
             local nextRoot = getPlayerListRoot()
             if nextRoot and nextRoot ~= playerListRootWatched then attach(nextRoot) end
+            rowCacheRoot = nil
             refresh()
         end
     end)
 end
 
-local function restorePlayerListVisuals()
+function restorePlayerListVisuals()
+    for icon in pairs(nativeMembershipOriginals) do
+        restoreNativeIcon(icon)
+    end
+    for _, hooks in pairs(nativeMembershipHooks) do
+        for _, connection in ipairs(hooks) do
+            pcall(function() connection:Disconnect() end)
+        end
+    end
+    nativeMembershipHooks = setmetatable({}, {__mode = "k"})
     for label, originalText in pairs(STATE.PlayerListOriginalText or {}) do
         if label and label.Parent then pcall(function() label.Text = originalText end) end
     end
@@ -1258,13 +1865,19 @@ local function restorePlayerListVisuals()
         local list = getPlayerListRoot()
         if list then
             for _, descendant in ipairs(list:GetDescendants()) do
-                if descendant.Name == "RyuLocalBadge" then descendant:Destroy() end
+                if descendant.Name == "RyuLocalBadge" or descendant.Name == "RyuVerifiedBadge" then
+                    descendant:Destroy()
+                end
             end
         end
     end)
 end
 
--- Chat rows get recycled; only PrefixText and its visible name matter.
+end
+
+-- Chat prefixes
+local chatLayoutObserved, stopChatPrefixWatcher, watchChatPrefixes
+do
 local chatConnections = {}
 local chatRootConnections = {}
 local chatLabelHooks = setmetatable({}, {__mode = "k"})
@@ -1428,16 +2041,38 @@ local function chatSpeaker(prefix)
         name = before:match("^(.-)%s*$")
     end
     if not name or name == "" then return nil end
+    local originalName = name
+    local verifiedGlyph = utf8.char(0xE000)
+    if name:sub(-#verifiedGlyph) == verifiedGlyph then
+        name = name:sub(1, -#verifiedGlyph - 1):match("^(.-)%s*$")
+    end
+    if not name or name == "" then return nil end
     local startAt = cursor + #leading
-    return name, startAt, startAt + #name - 1, cursor
+    return name, startAt, startAt + #originalName - 1, cursor
+end
+
+local function chatSenderIsLocal(senderId)
+    if senderId == ORIG.UserId then return true end
+    if senderId == nil or senderId ~= player.UserId then return false end
+    for _, other in ipairs(Players:GetPlayers()) do
+        if other ~= player and other.UserId == senderId then return false end
+    end
+    return true
 end
 
 local function chatReplacement(speaker, senderId)
     local normalized = chatKey(speaker)
     local learnedId = chatLearnedAliases[normalized]
-    local own = senderId == ORIG.UserId or (not senderId and (
-        learnedId == ORIG.UserId or (learnedId == nil and
-        (normalized == ORIG.Name:lower() or normalized == ORIG.DisplayName:lower()))))
+    local senderIsLocal = chatSenderIsLocal(senderId)
+    local knownSelfName = normalized == ORIG.Name:lower()
+        or normalized == ORIG.DisplayName:lower()
+        or normalized == DISGUISE_NAME:lower()
+        or normalized == DISGUISE_DISPLAY:lower()
+        or normalized == chatKey(player.Name)
+        or normalized == chatKey(player.DisplayName)
+        or (type(CHAT_NAME_OVERRIDE) == "string" and normalized == chatKey(CHAT_NAME_OVERRIDE))
+    local own = senderIsLocal or (senderId == nil and
+        (learnedId == ORIG.UserId or (learnedId ~= false and knownSelfName)))
     if not own and not senderId then
         for _, alternate in ipairs(CHAT_NAME_ALIASES) do
             if type(alternate) == "string" and chatKey(alternate) == normalized then
@@ -1451,32 +2086,30 @@ local function chatReplacement(speaker, senderId)
             DISGUISE_NAME, DISGUISE_USER_ID, true
     end
 
-    if senderId then
-        local override = NAME_OVERRIDES_BY_ID[senderId]
-            or getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, senderId, false)
-        if override then return tostring(override), tostring(override), senderId, false end
-        return nil
+    local function replacementForOther(id)
+        local profile = getOtherProfile(id, false)
+        if not profile then return nil end
+        local display = profile.chatName or profile.displayName
+        local real = Players:GetPlayerByUserId(id)
+        if not display then return nil end
+        return display, profile.username or (real and real.Name) or display, id, false
     end
+    if senderId then return replacementForOther(senderId) end
 
     local knownId = chatLearnedAliases[normalized]
-    if knownId and knownId ~= false then
-        local override = NAME_OVERRIDES_BY_ID[knownId]
-            or getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, knownId, false)
-        if override then return tostring(override), tostring(override), knownId, false end
-    end
-    local matchName, matchPlayer
+    if knownId and knownId ~= false then return replacementForOther(knownId) end
+
+    local matchedId
     for _, other in ipairs(Players:GetPlayers()) do
         if other ~= player and (other.Name:lower() == normalized or other.DisplayName:lower() == normalized) then
-            local override = NAME_OVERRIDES_BY_ID[other.UserId]
-                or getDisplayRuleForEntry(NAME_OVERRIDES_BY_DISPLAY, other.UserId, false)
-            if override then
-                if matchPlayer then return nil end
-                matchPlayer, matchName = other, tostring(override)
+            if getOtherProfile(other.UserId, false) then
+                if matchedId then return nil end
+                matchedId = other.UserId
             end
         end
     end
-    if not matchPlayer then return nil end
-    return matchName, matchName, matchPlayer.UserId, false
+    if matchedId then return replacementForOther(matchedId) end
+    return nil
 end
 
 local function escapeChatText(text)
@@ -1500,10 +2133,14 @@ local function renderChatTags(tags, richText)
     return table.concat(rendered, " ") .. " "
 end
 
--- Edit visible characters, not RichText tags: this preserves game's [tags] and colors.
-local function rewrittenChatPrefix(raw, startAt, endAt, afterTagsAt, speaker, alias, hexColor, richText, localRow)
-    local replacement = speaker:sub(1, 1) == "@" and ("@" .. alias) or alias
+-- Preserve RichText formatting.
+local function rewrittenChatPrefix(raw, startAt, endAt, afterTagsAt, speaker, alias, hexColor, richText, localRow, verified)
+    local replacement = speaker:sub(1, 1) == "@" and alias:sub(1, 1) ~= "@"
+        and ("@" .. alias) or alias
     replacement = richText and escapeChatText(replacement) or replacement
+    if verified then
+        replacement ..= utf8.char(0xE000)
+    end
 
     -- If Roblox already wraps just the name in a font tag, recolor that tag.
     local nameColorTag
@@ -1603,8 +2240,7 @@ local function getChatScrollView(root)
     return node
 end
 
--- Match a rendered message against recent TextChatService events when the game
--- assigns a chat nickname that does not match the account name.
+-- Match custom chat nicknames to recent messages.
 local function plainChatMessage(text)
     local value = tostring(text or ""):gsub("</?[%a][^>]*>", "")
     value = value:gsub("&lt;", "<"):gsub("&gt;", ">")
@@ -1640,6 +2276,9 @@ end
 
 local function sourceForChatRow(prefix)
     local row = prefix.Parent
+    local container = row and row.Parent
+    local senderId = container and tonumber(container.Name:match("^(%d+)%-{%x+%-%x+%-%x+%-%x+%-%x+}$"))
+    if senderId and senderId > 0 then return senderId end
     local body = row and row:FindFirstChild("BodyText")
     local visible = chatMessageBody(body)
     if not visible or visible == "" then return nil end
@@ -1665,11 +2304,11 @@ local function sourceForChatRow(prefix)
     return found
 end
 
-local chatLayoutObserved = setmetatable({}, {__mode = "k"})
+chatLayoutObserved = setmetatable({}, {__mode = "k"})
 STATE.ChatLayoutObserved = chatLayoutObserved
 
 -- BodyText reserves space using a transparent copy of the complete prefix.
-local function rewriteHiddenChatPrefix(text, oldSpeaker, newPrefix)
+local function rewriteHiddenChatPrefix(text, oldSpeaker, newPrefix, senderIsLocal)
     if type(text) ~= "string" then return nil end
     local a, openingEnd = text:find("^%s*<font[^>]*>")
     if not openingEnd then return nil end
@@ -1703,7 +2342,15 @@ local function rewriteHiddenChatPrefix(text, oldSpeaker, newPrefix)
     end
     local oldPrefix = content:sub(insideStart, insideEnd)
     local actualSpeaker = chatSpeaker(oldPrefix)
-    if not actualSpeaker or actualSpeaker:lower() ~= oldSpeaker:lower() then return nil end
+    local newSpeaker = chatSpeaker(newPrefix)
+    if not actualSpeaker then return nil end
+    local actualKey = chatKey(actualSpeaker)
+    local ownName = senderIsLocal and (actualKey == chatKey(ORIG.Name)
+        or actualKey == chatKey(ORIG.DisplayName)
+        or actualKey == chatKey(DISGUISE_NAME)
+        or actualKey == chatKey(DISGUISE_DISPLAY))
+    if not ownName and actualKey ~= chatKey(oldSpeaker)
+        and actualKey ~= chatKey(newSpeaker) then return nil end
     local updated = content:sub(1, insideStart - 1) .. newPrefix .. content:sub(insideEnd + 1)
     return text:sub(1, openingEnd) .. updated .. text:sub(closing)
 end
@@ -1715,7 +2362,7 @@ local function restoreChatLayout(prefix)
     end
 end
 
-local function bindChatLayout(prefix, speaker, newPrefix)
+local function bindChatLayout(prefix, speaker, newPrefix, localRow)
     local row = prefix.Parent
     local body = row and row:FindFirstChild("BodyText")
     if not (body and body:IsA("TextLabel") and body.RichText and speaker and newPrefix) then return end
@@ -1729,10 +2376,11 @@ local function bindChatLayout(prefix, speaker, newPrefix)
         chatLayoutRefresh[prefix] = nil
     end
     if not chatLayoutOriginals[prefix] then
-        chatLayoutOriginals[prefix] = {body=body, speaker=speaker, newPrefix=newPrefix}
+        chatLayoutOriginals[prefix] = {body=body, speaker=speaker, newPrefix=newPrefix, localRow=localRow}
     else
         chatLayoutOriginals[prefix].speaker = speaker
         chatLayoutOriginals[prefix].newPrefix = newPrefix
+        chatLayoutOriginals[prefix].localRow = localRow
     end
     if chatLayoutRefresh[prefix] then
         chatLayoutRefresh[prefix]()
@@ -1747,7 +2395,7 @@ local function bindChatLayout(prefix, speaker, newPrefix)
         local ownText = current == state.applied
         if ownText and state.lastNewPrefix == state.newPrefix then return end
         local source = ownText and state.original or current
-        local changed = rewriteHiddenChatPrefix(source, state.speaker, state.newPrefix)
+        local changed = rewriteHiddenChatPrefix(source, state.speaker, state.newPrefix, state.localRow)
         if not changed then return end
         if not ownText then state.original = current end
         state.applied = changed
@@ -1816,14 +2464,15 @@ local function bindChatPrefix(label, scroll)
     if legacy and legacy:IsA("UIListLayout") then legacy:Destroy() end
     if chatLabelHooks[label] then watchChatBody(label); return end
     local busy = false
+    local token = chatToken
     local function refresh(recheck)
-        if busy or not chatToken or not label:IsDescendantOf(scroll) then return end
+        if busy or not token or chatToken ~= token or not label:IsDescendantOf(scroll) then return end
         local raw = label.Text
         local previous = chatOriginals[label]
         local ownText = previous and raw == previous.applied
         if ownText then
             if not recheck then
-                bindChatLayout(label, previous.speaker, previous.applied)
+                bindChatLayout(label, previous.speaker, previous.applied, previous.localRow)
                 return
             end
             raw = previous.text
@@ -1831,7 +2480,15 @@ local function bindChatPrefix(label, scroll)
         local speaker, startAt, endAt, tagEnd = chatSpeaker(raw)
         local senderId = sourceForChatRow(label)
         if senderId and speaker then learnChatAlias(speaker, senderId) end
-        local alias, colorName, userId, localRow = speaker and chatReplacement(speaker, senderId)
+        local alias, colorName, userId, localRow
+        if speaker then
+            alias, colorName, userId, localRow = chatReplacement(speaker, senderId)
+        end
+        if speaker and not localRow and chatSenderIsLocal(senderId) then
+            -- Handle custom nicknames for self messages.
+            alias, colorName, userId, localRow = CHAT_NAME_OVERRIDE or DISGUISE_DISPLAY or DISGUISE_NAME,
+                DISGUISE_NAME, DISGUISE_USER_ID, true
+        end
         STATE.ChatPrefixLive[label] = {prefix=raw, speaker=speaker, matched=alias ~= nil}
         if not alias then logChatPrefix("seen", label, raw, "no match"); return end
 
@@ -1853,20 +2510,29 @@ local function bindChatPrefix(label, scroll)
                 targetColor, hex = color, color:ToHex()
             end
         end
+        local badgeSpec = getRequestedBadge(localRow and ORIG.UserId or userId, localRow, false)
+        local chatVerified = localRow and (FORCE_VERIFIED
+            or (MATCH_DISGUISED_ACCOUNT_BADGE and DISGUISED_ACCOUNT_IS_VERIFIED)) or false
+        if badgeSpec and badgeSpec.style ~= "none" then
+            for _, badge in ipairs(normalizeBadgeList(badgeSpec)) do
+                if badge.style == "verified" then chatVerified = true; break end
+            end
+        end
         local replacement = rewrittenChatPrefix(raw, startAt, endAt, tagEnd,
-            speaker, alias, hex, label.RichText, localRow)
-        if not replacement or replacement == raw then return end
+            speaker, alias, hex, label.RichText, localRow, chatVerified)
+        if not replacement then return end
         if not ownText then
             previous = {text=raw, color=label.TextColor3, sourceTeamColor=teamColor}
             chatOriginals[label] = previous
         end
         previous.applied = replacement
         previous.speaker = speaker
+        previous.localRow = localRow
         busy = true
         local ok = pcall(function()
             if not label.RichText then
                 if hex then
-                    label.TextColor3 = targetColor
+                    if not sameChatColor(label.TextColor3, targetColor) then label.TextColor3 = targetColor end
                     previous.appliedColor = targetColor
                 elseif ownText and previous.appliedColor
                     and sameChatColor(label.TextColor3, previous.appliedColor) then
@@ -1874,13 +2540,13 @@ local function bindChatPrefix(label, scroll)
                     previous.appliedColor = nil
                 end
             end
-            label.Text = replacement
+            if label.Text ~= replacement then label.Text = replacement end
         end)
         busy = false
         if ok then
             local owner = chatRowOwners[label.Parent]
             if owner then owner.prefix = replacement end
-            bindChatLayout(label, speaker, replacement)
+            bindChatLayout(label, speaker, replacement, localRow)
             STATE.ChatPrefixLive[label] = {prefix=replacement, speaker=speaker, matched=true}
             logChatPrefix("changed", label, raw, replacement)
         end
@@ -1899,8 +2565,9 @@ local function bindChatPrefix(label, scroll)
     refresh()
 end
 
-local function stopChatPrefixWatcher()
+function stopChatPrefixWatcher()
     chatToken = nil
+    STATE.RefreshChatRules = nil
     for _, conn in ipairs(chatConnections) do pcall(function() conn:Disconnect() end) end
     for _, conn in ipairs(chatRootConnections) do pcall(function() conn:Disconnect() end) end
     if chatTeamConnection then chatTeamConnection:Disconnect(); chatTeamConnection = nil end
@@ -1929,11 +2596,18 @@ local function stopChatPrefixWatcher()
     chatRootWatched = nil
 end
 
-local function watchChatPrefixes()
-    if not UPDATE_CHAT_PREFIX then return end
+function watchChatPrefixes()
     stopChatPrefixWatcher()
     local token = {}
     chatToken = token
+    local scan
+    STATE.RefreshChatRules = function()
+        if chatToken ~= token then return end
+        if scan and chatRootWatched then scan(chatRootWatched) end
+        for label, refresh in pairs(chatPrefixRefresh) do
+            if label.Parent then task.defer(function() refresh(true) end) end
+        end
+    end
     table.clear(chatReceived)
     chatRowOwners = setmetatable({}, {__mode = "k"})
 
@@ -1990,7 +2664,7 @@ local function watchChatPrefixes()
         end)
     end)
     if ok and learned then chatConnections[#chatConnections + 1] = learned end
-    local function scan(root)
+    scan = function(root)
         local scroll = root and getChatScrollView(root)
         if not scroll then return end
         for _, desc in ipairs(scroll:GetDescendants()) do
@@ -2007,6 +2681,13 @@ local function watchChatPrefixes()
             if desc.Name == "PrefixText" then
                 local scroll = getChatScrollView(root)
                 if scroll then bindChatPrefix(desc, scroll) end
+            elseif desc.Name == "TextMessage" then
+                task.defer(function()
+                    if chatToken ~= token or not desc.Parent then return end
+                    local scroll = getChatScrollView(root)
+                    local prefix = desc:FindFirstChild("PrefixText")
+                    if scroll and prefix then bindChatPrefix(prefix, scroll) end
+                end)
             elseif desc.Name == "BodyText" and desc.Parent then
                 local prefix = desc.Parent:FindFirstChild("PrefixText")
                 if prefix then
@@ -2026,7 +2707,8 @@ local function watchChatPrefixes()
                         end
                         local original = chatOriginals[prefix]
                         local request = bindChatLayout(prefix,
-                            original and original.speaker, original and original.applied)
+                            original and original.speaker, original and original.applied,
+                            original and original.localRow)
                         if request then request() end
                     end
                 end
@@ -2047,9 +2729,10 @@ local function watchChatPrefixes()
     end)
     attach(CoreGui:FindFirstChild("ExperienceChat"))
 end
+end
 
 
--- Captures what Roblox actually displays; read-only and bounded.
+-- UI diagnostics.
 STATE.GetUISnapshot = function()
     local result = {
         identity={originalName=ORIG.Name, originalDisplay=ORIG.DisplayName,
@@ -2096,6 +2779,9 @@ STATE.CopyUISnapshot = function()
 end
 
 -- Scoped GUI fields
+local replaceGlobally, stopSettingsPeopleWatcher, watchSettingsPeople
+local clearWatchers, stopVerifiedBadgeProtection, startVerifiedBadgeProtection
+do
 local scopedOriginals = setmetatable({}, {__mode="k"})
 local scopedThread
 local thumbnailCache = {}
@@ -2150,7 +2836,7 @@ local function setScopedValue(obj, property, replacement)
     original.applied = replacement
     obj[property] = replacement
 end
-local function replaceGlobally(oldName, newName, oldDisplay, newDisplay, oldId, newId, isRevert, skipWatchers)
+function replaceGlobally(oldName, newName, oldDisplay, newDisplay, oldId, newId, isRevert, skipWatchers)
     if isRevert then restoreScopedText() return end
     if #LOCAL_TEXT_LABEL_PATHS == 0 and #LOCAL_THUMBNAIL_FIELDS == 0 then return end
     local function refresh()
@@ -2161,9 +2847,21 @@ local function replaceGlobally(oldName, newName, oldDisplay, newDisplay, oldId, 
             if label and (label:IsA("TextLabel") or label:IsA("TextButton")) then
                 local current = label.Text
                 local replacement
-                if current == oldName then replacement = newName
-                elseif current == oldDisplay then replacement = newDisplay
-                elseif current == "@" .. oldName then replacement = "@" .. newName end
+                local field = type(rule) == "table" and rule.field or nil
+                if not field and label.Name == "DisplayName" then field = "displayName" end
+                if current == "@" .. oldName then
+                    replacement = "@" .. newName
+                elseif current == oldName or current == oldDisplay then
+                    if field == "displayName" then
+                        replacement = newDisplay
+                    elseif field == "username" then
+                        replacement = newName
+                    elseif current == oldDisplay and oldName ~= oldDisplay then
+                        replacement = newDisplay
+                    else
+                        replacement = newName
+                    end
+                end
                 if replacement then setScopedValue(label, "Text", replacement) end
             end
         end
@@ -2225,7 +2923,7 @@ local function setSettingsPeopleValue(obj, prop, value)
 end
 
 refreshSettingsPeople = function()
-    if not UPDATE_SETTINGS_PEOPLE or not settingsPeopleToken then return end
+    if not settingsPeopleToken then return end
     local display, handle, avatar = getSettingsPeopleFields()
     local function setField(obj, prop, desired)
         if not obj then return end
@@ -2266,8 +2964,9 @@ refreshSettingsPeople = function()
     end
 end
 
-local function stopSettingsPeopleWatcher()
+function stopSettingsPeopleWatcher()
     settingsPeopleToken = nil
+    STATE.RefreshSettingsPeople = nil
     settingsPeopleQueued = false
     for _, conn in ipairs(settingsPeopleConnections) do pcall(function() conn:Disconnect() end) end
     table.clear(settingsPeopleConnections)
@@ -2284,11 +2983,13 @@ local function stopSettingsPeopleWatcher()
     settingsPeopleRoot = nil
 end
 
-local function watchSettingsPeople()
-    if not UPDATE_SETTINGS_PEOPLE then return end
+function watchSettingsPeople()
     stopSettingsPeopleWatcher()
     local token = {}
     settingsPeopleToken = token
+    STATE.RefreshSettingsPeople = function()
+        if settingsPeopleToken == token then pcall(refreshSettingsPeople) end
+    end
     local function queueRefresh()
         if settingsPeopleQueued or settingsPeopleToken ~= token then return end
         settingsPeopleQueued = true
@@ -2318,7 +3019,7 @@ local function watchSettingsPeople()
     end)
     attach(CoreGui:FindFirstChild("RobloxGui"))
 end
-local function clearWatchers()
+function clearWatchers()
     stopChatPrefixWatcher()
     if scopedThread then pcall(task.cancel, scopedThread); scopedThread = nil end
     restoreScopedText()
@@ -2328,22 +3029,68 @@ end
 -- Badge compatibility
 local badgeData = {active = false}
 
-local function stopVerifiedBadgeProtection()
+function stopVerifiedBadgeProtection()
     badgeData.active = false
     restorePlayerListVisuals()
 end
 
-local function startVerifiedBadgeProtection(userId)
+function startVerifiedBadgeProtection(userId)
     badgeData.active = true
     if not STATE.PlayerListToken then
         watchPlayerList(ORIG.Name, DISGUISE_NAME, ORIG.DisplayName, DISGUISE_DISPLAY, ORIG.UserId, DISGUISE_USER_ID)
     else
-        -- Refresh through the protected, scoped callback.
+        -- Refresh existing handlers.
         if STATE.RefreshPlayerListRules then STATE.RefreshPlayerListRules() end
     end
 end
 
+end
+
 -- ========== AVATAR HELPERS ==========
+local adaptGirlTorsoDescription
+local function isGirlConverterTorso(torsoId)
+    return torsoId == GIRL_R6_TORSO_ID or torsoId == GIRL_CONVERTER_PARTS.Torso
+end
+
+do
+    function adaptGirlTorsoDescription(description, rigType)
+        if not R6_Converter_Girl or not description then return false end
+        local girl = isGirlConverterTorso(tonumber(description.Torso))
+        local changed = false
+        if rigType == Enum.HumanoidRigType.R15 then
+            -- Convert default heads only.
+            if tonumber(description.Head) == 0 then
+                description.Head = R6_CONVERTER_DEFAULT_HEAD_ID
+                changed = true
+            end
+            local converter = girl and GIRL_CONVERTER_PARTS or NORMAL_CONVERTER_PARTS
+            for property, id in pairs(converter) do
+                local current = tonumber(description[property]) or 0
+                -- Convert default parts (ID 0).
+                if current == 0 or (property == "Torso" and girl and current == GIRL_R6_TORSO_ID) then
+                    if current ~= id then
+                        description[property] = id
+                        changed = true
+                    end
+                end
+            end
+        elseif rigType == Enum.HumanoidRigType.R6 and girl then
+            if tonumber(description.Torso) ~= GIRL_R6_TORSO_ID then
+                description.Torso = GIRL_R6_TORSO_ID
+                changed = true
+            end
+            -- Preserve custom limbs on R6.
+            for _, property in ipairs({"LeftArm", "RightArm", "LeftLeg", "RightLeg"}) do
+                if tonumber(description[property]) == GIRL_CONVERTER_PARTS[property] then
+                    description[property] = 0
+                    changed = true
+                end
+            end
+        end
+        return changed
+    end
+end
+
 local function isR15(character)
     local humanoid = character:FindFirstChildOfClass("Humanoid")
     return humanoid and humanoid.RigType == Enum.HumanoidRigType.R15
@@ -2356,6 +3103,101 @@ local function ensureHumanoidDescription(humanoid)
     desc = Instance.new("HumanoidDescription")
     desc.Parent = humanoid
     return desc
+end
+
+-- Apply emotes through description methods.
+local function descriptionFromPreset(preset)
+    local desc = Instance.new("HumanoidDescription")
+    for key, value in pairs(preset) do
+        if key ~= "Emotes" and key ~= "EquippedEmotes" then
+            pcall(function() desc[key] = value end)
+        end
+    end
+    if type(preset.Emotes) == "table" and next(preset.Emotes) then
+        pcall(function() desc:SetEmotes(preset.Emotes) end)
+    end
+    if type(preset.EquippedEmotes) == "table" and next(preset.EquippedEmotes) then
+        pcall(function() desc:SetEquippedEmotes(preset.EquippedEmotes) end)
+    end
+    return desc
+end
+
+local avatarEmoteBackups = setmetatable({}, {__mode = "k"})
+local targetEmoteCache = {}
+local function restoreAvatarEmotes()
+    for humanoid, original in pairs(avatarEmoteBackups) do
+        if humanoid.Parent then
+            local desc = humanoid:FindFirstChildOfClass("HumanoidDescription")
+            if desc then
+                if original.emotes then pcall(function() desc:SetEmotes(original.emotes) end) end
+                if original.equipped then pcall(function() desc:SetEquippedEmotes(original.equipped) end) end
+                if original.created then desc:Destroy() end
+            end
+        end
+        avatarEmoteBackups[humanoid] = nil
+    end
+end
+
+local function applyAvatarEmotes(humanoid, preset, sourceDescription, generation)
+    local presetEmotes = preset and preset.Emotes
+    local presetEquipped = preset and preset.EquippedEmotes
+    local hasPresetEmotes = type(presetEmotes) == "table" and next(presetEmotes) ~= nil
+    local hasPresetEquipped = type(presetEquipped) == "table" and next(presetEquipped) ~= nil
+    local emotes = hasPresetEmotes and presetEmotes or nil
+    local equipped = hasPresetEquipped and presetEquipped or nil
+
+    if not emotes or not equipped then
+        local targetEmotes, targetEquipped
+        if sourceDescription and not preset then
+            local okE, resultE = pcall(function() return sourceDescription:GetEmotes() end)
+            local okS, resultS = pcall(function() return sourceDescription:GetEquippedEmotes() end)
+            targetEmotes, targetEquipped = okE and resultE or nil, okS and resultS or nil
+        else
+            local cached = targetEmoteCache[DISGUISE_USER_ID]
+            if not cached then
+                local ok, target = pcall(function()
+                    return Players:GetHumanoidDescriptionFromUserIdAsync(DISGUISE_USER_ID)
+                end)
+                if ok and target then
+                    local okE, resultE = pcall(function() return target:GetEmotes() end)
+                    local okS, resultS = pcall(function() return target:GetEquippedEmotes() end)
+                    target:Destroy()
+                    cached = {emotes=okE and resultE or nil, equipped=okS and resultS or nil}
+                    targetEmoteCache[DISGUISE_USER_ID] = cached
+                else
+                    status("warning", "Could not load target emotes:", target)
+                end
+            end
+            if cached then
+                targetEmotes, targetEquipped = cached.emotes, cached.equipped
+            end
+        end
+        if not emotes then emotes = targetEmotes end
+        if not equipped then equipped = targetEquipped end
+    end
+
+    if STATE.AvatarGeneration ~= generation or player.Character ~= humanoid.Parent then return end
+    if emotes == nil and equipped == nil then return end
+    local existing = humanoid:FindFirstChildOfClass("HumanoidDescription")
+    local desc = existing or ensureHumanoidDescription(humanoid)
+    if not desc then return end
+    if not avatarEmoteBackups[humanoid] then
+        local okE, oldEmotes = pcall(function() return desc:GetEmotes() end)
+        local okS, oldEquipped = pcall(function() return desc:GetEquippedEmotes() end)
+        avatarEmoteBackups[humanoid] = {
+            emotes=okE and oldEmotes or nil,
+            equipped=okS and oldEquipped or nil,
+            created=existing == nil,
+        }
+    end
+    if emotes ~= nil then
+        local ok, reason = pcall(function() desc:SetEmotes(emotes) end)
+        if not ok then status("warning", "Could not set avatar emotes:", reason) end
+    end
+    if equipped ~= nil then
+        local ok, reason = pcall(function() desc:SetEquippedEmotes(equipped) end)
+        if not ok then status("warning", "Could not equip avatar emotes:", reason) end
+    end
 end
 
 local function stripCharacter(char)
@@ -2376,7 +3218,9 @@ end
 
 -- R15 visual rig
 -- Keep original character physics; render the target rig separately.
-local function stopR15Visual()
+local stopR15Visual, invalidateAvatarCache, prepareR15Cache, applyAppearanceR15
+do
+function stopR15Visual()
     local old = STATE.R15Visual
     if old then old.stop() end
 end
@@ -2538,7 +3382,7 @@ local function liveDescription(humanoid)
     return desc
 end
 
-local function acquireR15Model(presetDescription, valid)
+local function acquireR15Model(presetDescription, valid, preserveOriginalScales)
     local function attempt(label, fn)
         if not valid() then return nil end
         local ok, candidate = pcall(fn)
@@ -2559,7 +3403,8 @@ local function acquireR15Model(presetDescription, valid)
         return candidate, label
     end
     local function fromDescription(desc)
-        applyScaleOverrides(desc)
+        adaptGirlTorsoDescription(desc, Enum.HumanoidRigType.R15)
+        if not preserveOriginalScales then applyScaleOverrides(desc) end
         return Players:CreateHumanoidModelFromDescriptionAsync(desc, Enum.HumanoidRigType.R15)
     end
     if presetDescription then
@@ -2584,7 +3429,19 @@ local function acquireR15Model(presetDescription, valid)
             game:GetService("RunService").Heartbeat:Wait()
         end
         if valid() and target.Parent == Players and live and hum and hum.Health > 0 and target.Character == live then
-            if not hasScaleOverrides() and hum.RigType == Enum.HumanoidRigType.R15 and validateR15Model(live) then
+            -- Rebuild from the converted description.
+            if R6_Converter_Girl then
+                local targetDesc = liveDescription(hum)
+                if targetDesc then
+                    model, label = attempt("live R6 converter", function()
+                        return fromDescription(targetDesc)
+                    end)
+                    targetDesc:Destroy()
+                    if model then return model, label end
+                end
+            end
+            if not R6_Converter_Girl and not hasScaleOverrides()
+                and hum.RigType == Enum.HumanoidRigType.R15 and validateR15Model(live) then
                 model, label = attempt("live replicated rig", function() return cloneLiveAppearance(live) end)
                 if model then return model, label end
             end
@@ -2599,7 +3456,20 @@ local function acquireR15Model(presetDescription, valid)
             if model then return model, label end
         end
     end
-    if not hasScaleOverrides() then
+    if R6_Converter_Girl then
+        -- Generate the converted model from its description.
+        local okDesc, targetDesc = pcall(function()
+            return Players:GetHumanoidDescriptionFromUserIdAsync(DISGUISE_USER_ID)
+        end)
+        if okDesc and targetDesc then
+            model, label = attempt("public R6 converter", function()
+                return fromDescription(targetDesc)
+            end)
+            targetDesc:Destroy()
+            if model then return model, label end
+        end
+    end
+    if not R6_Converter_Girl and not hasScaleOverrides() then
         model, label = attempt("public avatar model", function()
             return Players:CreateHumanoidModelFromUserIdAsync(DISGUISE_USER_ID)
         end)
@@ -2615,7 +3485,7 @@ local function acquireR15Model(presetDescription, valid)
 end
 
 local avatarCache = {epoch=0, running=false, closed=false}
-local function invalidateAvatarCache(close)
+function invalidateAvatarCache(close)
     avatarCache.epoch += 1
     avatarCache.running = false
     avatarCache.closed = close == true
@@ -2630,8 +3500,8 @@ local function newPresetDescription()
     if not USE_PRESET then return nil end
     local preset = getSelectedPreset()
     if not preset then return nil end
-    local desc = Instance.new("HumanoidDescription")
-    for k, v in pairs(preset) do pcall(function() desc[k] = v end) end
+    local desc = descriptionFromPreset(preset)
+    adaptGirlTorsoDescription(desc, Enum.HumanoidRigType.R15)
     return desc
 end
 local function cacheTargetCharacter()
@@ -2639,7 +3509,7 @@ local function cacheTargetCharacter()
     local target = targetPlayerNow()
     return target and target.Character or nil
 end
-local function prepareR15Cache()
+function prepareR15Cache()
     if not CACHE_TARGET_AVATAR or avatarCache.closed then return end
     local targetCharacter = cacheTargetCharacter()
     if avatarCache.model and (avatarCache.targetCharacter ~= targetCharacter or os.clock() >= avatarCache.expires) then
@@ -2700,7 +3570,7 @@ local function preloadR15Model(model, valid)
     return valid() -- No explicit preloading; use native asset streaming.
 end
 
-local function applyAppearanceR15(character, description, isDisguise, generation)
+function applyAppearanceR15(character, description, isDisguise, generation, useOwnDescription)
     if not isDisguise then stopR15Visual() return true end
     local run = game:GetService("RunService")
     local sourceHum = character:FindFirstChildOfClass("Humanoid")
@@ -2712,7 +3582,13 @@ local function applyAppearanceR15(character, description, isDisguise, generation
     end
     if not valid() then return false end
 
-    local model, sourceLabel = getPreparedR15Model(description, valid)
+    -- Use the original avatar in modes 2/4.
+    local model, sourceLabel
+    if useOwnDescription then
+        model, sourceLabel = acquireR15Model(description, valid, true)
+    else
+        model, sourceLabel = getPreparedR15Model(description, valid)
+    end
     if not model then
         if valid() then status("warning", "Ryu Disguise: all R15 appearance sources failed") end
         return false
@@ -2856,7 +3732,7 @@ local function applyAppearanceR15(character, description, isDisguise, generation
     visualHum.BreakJointsOnDeath = false
     visualRoot.Transparency = 1
     local visualHead = model:FindFirstChild("Head")
-    if FACELESS and visualHead then
+    if FACELESS and not useOwnDescription and visualHead then
         for _, obj in ipairs(visualHead:GetChildren()) do
             if obj:IsA("Decal") and (obj.Name:lower() == "face" or obj.Name:lower() == "facegraphic") then
                 obj.Transparency = 1
@@ -2969,7 +3845,11 @@ local function applyAppearanceR15(character, description, isDisguise, generation
     return not stopped
 end
 
+end
+
 -- ========== R6 APPEARANCE ==========
+local matchingCharacterMesh, applyAppearanceR6
+do
 local function isLayeredClothingAccessory(acc)
     if not acc:IsA("Accessory") then return false end
     local at = acc.AccessoryType
@@ -3059,7 +3939,7 @@ local function removeAllAccessoriesAndClothing(character)
     clearHeadTexture(character)
 end
 
-local function matchingCharacterMesh(character, bodyPart, except)
+function matchingCharacterMesh(character, bodyPart, except)
     for _, obj in ipairs(character:GetChildren()) do
         if obj ~= except and obj:IsA("CharacterMesh") and obj.BodyPart == bodyPart then
             if obj:GetAttribute("Disguise") == true then return obj end
@@ -3301,7 +4181,7 @@ local function prepareR6Appearance(character, description, isDisguise)
     return temp
 end
 
-local function applyAppearanceR6(character, description, isDisguise)
+function applyAppearanceR6(character, description, isDisguise)
     if not character or not description then return false end
     local humanoid = character:WaitForChild("Humanoid", 5)
     local head = character:WaitForChild("Head", 5)
@@ -3332,6 +4212,30 @@ local function applyAppearanceR6(character, description, isDisguise)
     local rootPart = character:FindFirstChild("HumanoidRootPart")
     local originalCFrame = rootPart and rootPart.CFrame
     removeAllAccessoriesAndClothing(character)
+    if R6_Converter_Girl and isGirlConverterTorso(tonumber(description.Torso)) then
+        -- Clear meshes only on converted default limbs.
+        local defaultParts = {
+            [Enum.BodyPart.LeftArm] = {"LeftArm", "Left Arm"},
+            [Enum.BodyPart.RightArm] = {"RightArm", "Right Arm"},
+            [Enum.BodyPart.LeftLeg] = {"LeftLeg", "Left Leg"},
+            [Enum.BodyPart.RightLeg] = {"RightLeg", "Right Leg"},
+        }
+        for _, child in ipairs(character:GetChildren()) do
+            if child:IsA("CharacterMesh") then
+                local names = defaultParts[child.BodyPart]
+                if names and tonumber(description[names[1]]) == 0 then child:Destroy() end
+            end
+        end
+        for _, names in pairs(defaultParts) do
+            if tonumber(description[names[1]]) == 0 then
+                local part = character:FindFirstChild(names[2]) or character:FindFirstChild(names[1])
+                if part and part:IsA("Part") then
+                    local oldMesh = part:FindFirstChildOfClass("SpecialMesh")
+                    if oldMesh then oldMesh:Destroy() end
+                end
+            end
+        end
+    end
     copyBodyAttributes(source, character)
     copyAllBodyMeshes(source, character)
     copyCharacterMeshes(source, character, isDisguise)
@@ -3350,16 +4254,13 @@ local function applyAppearanceR6(character, description, isDisguise)
         newFace.Parent = head
     end
     applyFaceTransparency(character)
-    pcall(function()
-        local hd = ensureHumanoidDescription(humanoid)
-        hd:SetEmotes(description:GetEmotes())
-        hd:SetEquippedEmotes(description:GetEquippedEmotes())
-    end)
     source:Destroy()
     if rootPart and originalCFrame then
         TweenService:Create(rootPart, TweenInfo.new(0.3), {CFrame = originalCFrame}):Play()
     end
     return true
+end
+
 end
 
 -- ========== DISPATCHER ==========
@@ -3455,14 +4356,8 @@ end
 local function applyAvatarDisguise(character, generation)
     local humanoid = waitForClientAppearance(character, generation)
     if not humanoid or not currentSpawn(character, generation) then return end
-    local desc
-    if USE_PRESET then
-        local preset = getSelectedPreset()
-        if preset then
-            desc = Instance.new("HumanoidDescription")
-            for k, v in pairs(preset) do pcall(function() desc[k] = v end) end
-        end
-    end
+    local preset = USE_PRESET and getSelectedPreset() or nil
+    local desc = preset and descriptionFromPreset(preset) or nil
     local r15 = humanoid.RigType == Enum.HumanoidRigType.R15
     if not r15 then
         if not desc then
@@ -3482,11 +4377,17 @@ local function applyAvatarDisguise(character, generation)
         if desc then desc:Destroy() end
         return
     end
+    -- Convert a copy of the appearance.
+    if desc then adaptGirlTorsoDescription(desc, humanoid.RigType) end
     local ok, result = pcall(applyAppearance, character, desc, true, generation)
-    if desc then desc:Destroy() end
-    if not ok then status("warning", "Ryu Disguise: appearance failed:", result) return end
-    if not result or not currentSpawn(character, generation) then return end
+    if not ok or not result or not currentSpawn(character, generation) then
+        if desc then desc:Destroy() end
+        if not ok then status("warning", "Ryu Disguise: appearance failed:", result) end
+        return
+    end
     STATE.AppliedAvatar = {character=character, generation=generation, appliedAt=os.clock()}
+    applyAvatarEmotes(humanoid, preset, desc, generation)
+    if desc then desc:Destroy() end
     if r15 then return end
     local originalAssetClasses = {
         Accessory=true, Shirt=true, Pants=true, ShirtGraphic=true,
@@ -3503,6 +4404,125 @@ local function applyAvatarDisguise(character, generation)
     protectFromLateOriginalAssets(character, generation)
 end
 
+-- Converter for identity-only and GUI-only modes.
+local selfR6TorsoBackup
+local function restoreSelfR6Torso()
+    local state = selfR6TorsoBackup
+    selfR6TorsoBackup = nil
+    if not state or not state.character.Parent then return end
+    for _, installed in ipairs(state.installed) do
+        if installed.Parent then installed:Destroy() end
+    end
+    for _, original in ipairs(state.originals) do
+        if original.parent and original.parent.Parent then
+            original.mesh.Parent = original.parent
+        else
+            original.mesh:Destroy()
+        end
+    end
+end
+
+local function repairSelfR6GirlTorso(character, description, generation)
+    if tonumber(description.Torso) ~= GIRL_CONVERTER_PARTS.Torso then return true end
+    local generated
+    local ok = pcall(function()
+        local copy = description:Clone()
+        adaptGirlTorsoDescription(copy, Enum.HumanoidRigType.R6)
+        local success, result = pcall(function()
+            return Players:CreateHumanoidModelFromDescriptionAsync(copy, Enum.HumanoidRigType.R6)
+        end)
+        copy:Destroy()
+        if not success then error(result) end
+        generated = result
+    end)
+    if not ok or not generated then return false end
+    if not currentSpawn(character, generation) then
+        generated:Destroy()
+        return false
+    end
+    local torso = character:FindFirstChild("Torso")
+    local sourceTorso = generated:FindFirstChild("Torso")
+    local sampleMeshes = {}
+    for _, obj in ipairs(generated:GetChildren()) do
+        if obj:IsA("CharacterMesh") and obj.BodyPart == Enum.BodyPart.Torso then
+            sampleMeshes[#sampleMeshes+1] = {mesh=obj, parent=character}
+        end
+    end
+    if torso and sourceTorso then
+        local sample = sourceTorso:FindFirstChildOfClass("SpecialMesh")
+        if sample then sampleMeshes[#sampleMeshes+1] = {mesh=sample, parent=torso} end
+    end
+    local originals, installed = {}, {}
+    if #sampleMeshes > 0 then
+        restoreSelfR6Torso()
+        for _, obj in ipairs(character:GetChildren()) do
+            if obj:IsA("CharacterMesh") and obj.BodyPart == Enum.BodyPart.Torso then
+                originals[#originals+1] = {mesh=obj, parent=character}
+                obj.Parent = nil
+            end
+        end
+        if torso then
+            for _, obj in ipairs(torso:GetChildren()) do
+                if obj:IsA("SpecialMesh") then
+                    originals[#originals+1] = {mesh=obj, parent=torso}
+                    obj.Parent = nil
+                end
+            end
+        end
+        for _, sample in ipairs(sampleMeshes) do
+            local clone = sample.mesh:Clone()
+            clone.Parent = sample.parent
+            installed[#installed+1] = clone
+        end
+        selfR6TorsoBackup = {character=character, originals=originals, installed=installed}
+    end
+    generated:Destroy()
+    return #sampleMeshes > 0
+end
+
+local function scheduleOwnBodyConversion(character)
+    stopR15Visual()
+    restoreSelfR6Torso()
+    STATE.AvatarGeneration += 1
+    local generation = STATE.AvatarGeneration
+    task.spawn(function()
+        local humanoid = waitForClientAppearance(character, generation)
+        if not humanoid or not currentSpawn(character, generation) then return end
+        -- Read the original avatar description.
+        local loaded = false
+        local expires = os.clock() + LIVE_TARGET_TIMEOUT
+        repeat
+            local ok, ready = pcall(function() return player:HasAppearanceLoaded() end)
+            loaded = ok and ready == true
+            if loaded or os.clock() >= expires then break end
+            game:GetService("RunService").Heartbeat:Wait()
+        until not currentSpawn(character, generation)
+        if not currentSpawn(character, generation) then return end
+        local description = loaded and liveDescription(humanoid) or nil
+        if not description and ORIG.Desc then description = ORIG.Desc:Clone() end
+        if not description then description = liveDescription(humanoid) end
+        if not description then return end
+        local r15 = humanoid.RigType == Enum.HumanoidRigType.R15
+        local probe = description:Clone()
+        local needsConversion = adaptGirlTorsoDescription(probe, humanoid.RigType)
+        probe:Destroy()
+        if needsConversion and currentSpawn(character, generation) then
+            if r15 then
+                local ok, result = pcall(applyAppearanceR15, character, description, true, generation, true)
+                if not ok or not result then
+                    status("warning", "Real-avatar R15 conversion unavailable:", result)
+                end
+            else
+                local ok, result = pcall(repairSelfR6GirlTorso, character, description, generation)
+                if not ok or not result then
+                    status("warning", "Real-avatar R6 Girl torso unavailable:", result)
+                end
+            end
+        end
+        description:Destroy()
+    end)
+end
+
 local function scheduleAvatarDisguise(character)
     stopR15Visual()
     STATE.AvatarGeneration += 1
@@ -3517,6 +4537,7 @@ local function scheduleAvatarDisguise(character)
 end
 
 local function revertAvatar()
+    restoreSelfR6Torso()
     STATE.AvatarGeneration += 1
     STATE.AppliedAvatar = nil
     stopR15Visual()
@@ -3536,14 +4557,52 @@ local function revertAvatar()
 end
 
 -- ========== REVERT IDENTITY ==========
+local nativeIdentityFields = {"Name", "DisplayName", "UserId"}
+local function restorePlayerProperties()
+    local changed = STATE.NativePlayerFields
+    STATE.NativePlayerFields = nil
+    if not changed then return end
+    for _, property in ipairs(nativeIdentityFields) do
+        if changed[property] then
+            pcall(function() player[property] = ORIG[property] end)
+        end
+    end
+end
+
+local function applyPlayerProperties()
+    local changed = STATE.NativePlayerFields or {}
+    local desired = {
+        Name = DISGUISE_NAME,
+        DisplayName = DISGUISE_DISPLAY,
+        UserId = DISGUISE_USER_ID,
+    }
+    local result = {}
+    for _, property in ipairs(nativeIdentityFields) do
+        local ok = pcall(function() player[property] = desired[property] end)
+        local applied = ok and player[property] == desired[property]
+        result[property] = applied
+        changed[property] = changed[property] == true or applied
+    end
+    STATE.NativePlayerFields = changed
+    STATE.NativePlayerWriteResults = result
+    if not (result.Name and result.DisplayName and result.UserId) then
+        status("warning", "Player property writes blocked:",
+            "Name=" .. tostring(result.Name),
+            "DisplayName=" .. tostring(result.DisplayName),
+            "UserId=" .. tostring(result.UserId))
+    end
+    return result
+end
+
 local function revertIdentity()
+    restorePlayerProperties()
     clearWatchers()
     stopSettingsPeopleWatcher()
     stopPlayerListWatcher()
     
     if player.Character then
         local h = player.Character:FindFirstChild("Humanoid")
-        if h then pcall(function() h.DisplayName = ORIG.DisplayName end) end
+        if h then pcall(function() h.DisplayName = ORIG.HumanoidDisplayName or ORIG.DisplayName end) end
     end
     
     local lastDisguised = getgenv().Ryu_Disguise.Disguised
@@ -3591,16 +4650,19 @@ if MODE == 4 or MODE == 5 then
     
     local function onGuiChar(char)
         local h = char:WaitForChild("Humanoid", 8)
-            if h and SPOOF_HUMANOID_NAMETAG then
-        pcall(function() h.DisplayName = DISGUISE_DISPLAY or DISGUISE_NAME end)
-    end
+        if h and SPOOF_HUMANOID_NAMETAG then
+            if ORIG.HumanoidDisplayName == nil then
+                ORIG.HumanoidDisplayName = h.DisplayName
+            end
+            pcall(function() h.DisplayName = DISGUISE_NAME end)
+        end
     end
     if player.Character then onGuiChar(player.Character) end
     track(player.CharacterAdded:Connect(onGuiChar))
 end
 
 if MODE == 1 or MODE == 2 then
-    status("info", "Local presentation mode")
+    applyPlayerProperties()
     replaceGlobally(ORIG.Name, DISGUISE_NAME, ORIG.DisplayName, DISGUISE_DISPLAY, ORIG.UserId, DISGUISE_USER_ID)
     watchPlayerList(ORIG.Name, DISGUISE_NAME, ORIG.DisplayName, DISGUISE_DISPLAY, ORIG.UserId, DISGUISE_USER_ID)
     if FORCE_VERIFIED or MATCH_DISGUISED_ACCOUNT_BADGE then startVerifiedBadgeProtection(DISGUISE_USER_ID) end
@@ -3611,11 +4673,14 @@ if MODE == 1 or MODE == 2 or MODE == 4 or MODE == 5 then
     watchSettingsPeople()
 end
 
--- MODE 1/3/5: Avatar spoof
+-- MODE 1/3/5: Avatar spoof. MODE 2/4: convert only your real appearance.
 if MODE == 1 or MODE == 3 or MODE == 5 then
     if not player.Character then prepareR15Cache() end
     track(player.CharacterAdded:Connect(scheduleAvatarDisguise))
     if player.Character then scheduleAvatarDisguise(player.Character) end
+elseif R6_Converter_Girl and (MODE == 2 or MODE == 4) then
+    track(player.CharacterAdded:Connect(scheduleOwnBodyConversion))
+    if player.Character then scheduleOwnBodyConversion(player.Character) end
 end
 
 -- Nametag spoof for modes 1, 2 (modes 4/5 handled above, mode 3 has no nametag spoof)
@@ -3624,7 +4689,7 @@ if MODE == 1 or MODE == 2 then
     local humanoid = character:WaitForChild("Humanoid", 8)
         if humanoid and SPOOF_HUMANOID_NAMETAG then
             if ORIG.HumanoidDisplayName == nil then ORIG.HumanoidDisplayName = humanoid.DisplayName end
-            pcall(function() humanoid.DisplayName = DISGUISE_DISPLAY or DISGUISE_NAME end)
+            pcall(function() humanoid.DisplayName = DISGUISE_NAME end)
         end
     end
     if player.Character then spoofNametag(player.Character) end
@@ -3640,10 +4705,14 @@ end
 -- Store active state and cleanup
 getgenv().Ryu_Disguise.Active = true
 getgenv().Ryu_Disguise.cleanup = function()
+    restorePlayerProperties()
+    restoreAvatarEmotes()
+    if STATE.OtherProfileToken == otherProfileToken then STATE.OtherProfileToken = nil end
     stopStatus()
     invalidateAvatarCache(true)
     if STATE.IntroCleanup then pcall(STATE.IntroCleanup) end
     stopR15Visual()
+    restoreSelfR6Torso()
     STATE.AvatarGeneration += 1
     STATE.AppliedAvatar = nil
     for _, conn in ipairs(STATE.Connections) do
@@ -3664,6 +4733,195 @@ getgenv().Ryu_Disguise.revert = function()
     end
     getgenv().Ryu_Disguise.Active = false
     getgenv().Ryu_Disguise.Disguised = nil
+end
+
+-- Runtime profile switching.
+local switchVersion = 0
+local switchUserIdCache = {}
+local switchProfileCache = {}
+local function switchProfile(query)
+    local targetPlayer
+    local id = DISGUISE_USER_ID
+    if query ~= nil then
+        if type(query) == "string" and query:sub(1, 7):lower() == "server:" then
+            local selected, err = resolveServerTarget(query:sub(8), "auto")
+            if not selected then return nil, err end
+            targetPlayer = selected
+            id = selected.UserId
+        else
+            local key = type(query) == "string" and query:lower() or nil
+            local cachedId = key and switchUserIdCache[key] or nil
+            local resolved, err
+            if cachedId then resolved = cachedId
+            else resolved, err = resolveAccountUserId(query) end
+            if not resolved then return nil, err end
+            if key then switchUserIdCache[key] = resolved end
+            id = resolved
+            targetPlayer = Players:GetPlayerByUserId(id)
+            if targetPlayer == player then targetPlayer = nil end
+        end
+    else
+        targetPlayer = IN_SERVER_TARGET_PLAYER
+    end
+
+    if query == nil then
+        return {id=id, username=DISGUISE_NAME, display=DISGUISE_DISPLAY,
+            verified=DISGUISED_ACCOUNT_IS_VERIFIED, serverPlayer=targetPlayer}
+    end
+    if not targetPlayer then
+        local cached = switchProfileCache[id]
+        if cached and cached.expires > os.clock() then return cached.profile end
+    end
+    local username = targetPlayer and targetPlayer.Name or nil
+    local display = targetPlayer and targetPlayer.DisplayName or nil
+    local verified = false
+    if targetPlayer then
+        pcall(function() verified = targetPlayer.HasVerifiedBadge == true end)
+    end
+    pcall(function()
+        local info = game:GetService("UserService"):GetUserInfosByUserIdsAsync({id})
+        if info and info[1] then
+            username = info[1].Username or username
+            display = info[1].DisplayName or display
+            verified = info[1].HasVerifiedBadge == true
+        end
+    end)
+    local ok, accountName = pcall(Players.GetNameFromUserIdAsync, Players, id)
+    if ok and type(accountName) == "string" and accountName ~= "" then
+        username = accountName
+    end
+    if not username or username == "" then return nil, "username unavailable" end
+    local profile = {id=id, username=username, display=display or username,
+        verified=verified, serverPlayer=targetPlayer}
+    if not targetPlayer then
+        switchProfileCache[id] = {profile=profile, expires=os.clock()+180}
+    end
+    return profile
+end
+
+STATE.Switch = function(target, preset)
+    if not STATE.Active then return false, "disguise is inactive" end
+    if type(target) == "table" then
+        preset = target.preset
+        target = target.target
+    end
+    local presetOn, presetName = USE_PRESET, SELECTED_PRESET
+    if preset ~= nil then
+        if preset == false then
+            presetOn = false
+        elseif type(preset) == "string" and AVATAR_PRESETS[preset] then
+            presetOn, presetName = true, preset
+        else
+            return false, "invalid preset (use a preset name or false)"
+        end
+    end
+
+    switchVersion += 1
+    local ticket = switchVersion
+    local profile, err = switchProfile(target)
+    if not profile then return false, err end
+    if switchVersion ~= ticket or not STATE.Active then
+        return false, "superseded by a newer switch"
+    end
+    if profile.id == DISGUISE_USER_ID and USE_PRESET == presetOn
+        and (not presetOn or SELECTED_PRESET == presetName) then
+        if STATE.RefreshPresentation then STATE.RefreshPresentation() end
+        return true, "refreshed"
+    end
+
+    if profile.id == DISGUISE_USER_ID and profile.username == DISGUISE_NAME
+        and profile.display == DISGUISE_DISPLAY
+        and profile.verified == DISGUISED_ACCOUNT_IS_VERIFIED then
+        if MODE == 1 or MODE == 3 or MODE == 5 then
+            local ok, reason = pcall(revertAvatar)
+            if not ok then status("warning", "Avatar revert failed:", reason) end
+        end
+        invalidateAvatarCache(false)
+        USE_PRESET, SELECTED_PRESET = presetOn, presetName
+        if MODE == 1 or MODE == 3 or MODE == 5 then
+            if player.Character then scheduleAvatarDisguise(player.Character)
+            else prepareR15Cache() end
+        end
+        if STATE.RefreshPresentation then STATE.RefreshPresentation() end
+        return true, DISGUISE_NAME
+    end
+
+    -- Restore before switching profiles.
+    if MODE == 1 or MODE == 3 or MODE == 5 then
+        local ok, reason = pcall(revertAvatar)
+        if not ok then status("warning", "Avatar revert failed:", reason) end
+    end
+    stopPlayerListWatcher()
+    stopVerifiedBadgeProtection()
+    revertIdentity()
+    invalidateAvatarCache(false)
+
+    DISGUISE_USER_ID = profile.id
+    DISGUISE_NAME = profile.username
+    DISGUISE_DISPLAY = profile.display
+    DISGUISED_ACCOUNT_IS_VERIFIED = profile.verified
+    IN_SERVER_TARGET_PLAYER = profile.serverPlayer
+    USE_PRESET, SELECTED_PRESET = presetOn, presetName
+    DISGUISED.Name = DISGUISE_NAME
+    DISGUISED.DisplayName = DISGUISE_DISPLAY
+    DISGUISED.UserId = DISGUISE_USER_ID
+    STATE.Disguised = DISGUISED
+    if MODE == 1 or MODE == 2 then applyPlayerProperties() end
+
+    if MODE == 1 or MODE == 2 or MODE == 4 or MODE == 5 then
+        replaceGlobally(ORIG.Name, DISGUISE_NAME, ORIG.DisplayName,
+            DISGUISE_DISPLAY, ORIG.UserId, DISGUISE_USER_ID)
+        watchPlayerList(ORIG.Name, DISGUISE_NAME, ORIG.DisplayName,
+            DISGUISE_DISPLAY, ORIG.UserId, DISGUISE_USER_ID)
+        if FORCE_VERIFIED or MATCH_DISGUISED_ACCOUNT_BADGE then
+            startVerifiedBadgeProtection(DISGUISE_USER_ID)
+        end
+        watchChatPrefixes()
+        watchSettingsPeople()
+        task.defer(function()
+            if switchVersion ~= ticket or not STATE.Active then return end
+            if STATE.RefreshPlayerListRules then STATE.RefreshPlayerListRules() end
+            if STATE.RefreshChatRules then STATE.RefreshChatRules() end
+        end)
+    end
+    if player.Character and SPOOF_HUMANOID_NAMETAG and MODE ~= 3 then
+        local hum = player.Character:FindFirstChildOfClass("Humanoid")
+        if hum then pcall(function() hum.DisplayName = DISGUISE_NAME end) end
+    end
+    if MODE == 1 or MODE == 3 or MODE == 5 then
+        if player.Character then scheduleAvatarDisguise(player.Character)
+        else prepareR15Cache() end
+    end
+    return true, DISGUISE_NAME
+end
+
+STATE.RefreshPresentation = function()
+    if not STATE.Active then return false, "disguise is inactive" end
+    if MODE == 1 or MODE == 2 then applyPlayerProperties() end
+    if STATE.RefreshPlayerListRules then STATE.RefreshPlayerListRules() end
+    if STATE.RefreshChatRules then STATE.RefreshChatRules() end
+    if STATE.RefreshSettingsPeople then STATE.RefreshSettingsPeople() end
+    return true
+end
+
+STATE.Preset = function(name)
+    if name == nil then name = false end
+    return STATE.Switch(nil, name)
+end
+STATE.Cycle = function(targets)
+    if targets ~= nil then
+        if type(targets) ~= "table" or #targets == 0 then
+            return false, "expected a nonempty target list"
+        end
+        STATE.SwitchTargets = targets
+        STATE.SwitchIndex = 0
+    end
+    local list = STATE.SwitchTargets
+    if not list or #list == 0 then return false, "no target list" end
+    local index = (STATE.SwitchIndex or 0) % #list + 1
+    local ok, reason = STATE.Switch(list[index])
+    if ok then STATE.SwitchIndex = index end
+    return ok, reason
 end
 
 -- Tesseract intro
